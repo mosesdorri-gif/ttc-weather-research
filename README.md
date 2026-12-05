@@ -34,6 +34,9 @@ base = "https://github.com/mosesdorri-gif/ttc-weather-research/releases/download
 daily = pd.read_parquet(f"{base}/daily_panel.parquet")
 ```
 
+## Road conditions (police collisions, 311 snow and ice requests)
+`ttc_weather.roads` and three release files, refreshed weekly: `collisions.parquet` (every police-reported collision since 2014: hour, location, injury/pedestrian flags; published yearly, so recent months lag), `snow311.parquet` (311 requests about road plowing, road salting, sidewalks and bus stops since 2014, with ward and postal area) and `road_hourly.parquet` (both counted per hour, joinable to the hourly panel on `hour`).
+
 ## Delay prediction API (for apps)
 `GET /predict?mode=streetcar&route=504` returns the expected delay incidents and minutes for that hour, a `risk_level` versus typical weather, 80% prediction ranges, and per-route figures from a per-line model (subway lines, busiest streetcar and bus routes) with live TTC service alerts. Weather comes from the Open-Meteo forecast unless you supply it. Full guide for app developers: [docs/API_GUIDE.md](docs/API_GUIDE.md).
 

@@ -1,4 +1,4 @@
-name: refresh events and multi-point weather
+name: refresh events, multi-point weather and road conditions
 on:
   schedule:
     - cron: "0 9 * * 1"   # weekly
@@ -20,3 +20,16 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload data-latest dist/events.parquet dist/weather_points.parquet --clobber
+  roads:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install .
+      - name: Police collisions and 311 snow/ice requests (Toronto Open Data)
+        run: python scripts/build_roads.py dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload data-latest dist/collisions.parquet dist/snow311.parquet dist/road_hourly.parquet --clobber
