@@ -1,0 +1,25 @@
+name: refresh forecast
+on:
+  schedule:
+    - cron: "17 * * * *"   # hourly
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install ".[api]"
+      - run: python scripts/fetch_forecast.py dist
+      - name: Archive TTC live alerts (builds history for future models)
+        continue-on-error: true
+        run: python scripts/fetch_alerts.py dist https://github.com/${{ github.repository }}/releases/download/data-latest/alerts_archive.parquet
+      - name: Publish to the data-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload data-latest dist/*.parquet --clobber

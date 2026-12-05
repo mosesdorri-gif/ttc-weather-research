@@ -1,0 +1,41 @@
+name: live smoke test
+# Runs after every Render deploy (Render reports deployments to GitHub), daily, or by hand.
+on:
+  deployment_status:
+  schedule:
+    - cron: "30 12 * * *"
+  workflow_dispatch:
+jobs:
+  smoke:
+    if: github.event_name != 'deployment_status' || github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    env:
+      API: https://ttc-weather-api.onrender.com
+    steps:
+      - name: Wake the service (free instances sleep when idle)
+        run: |
+          for i in $(seq 1 20); do
+            curl -sS --fail-with-body --max-time 60 "$API/health" && exit 0
+            sleep 15
+          done
+          exit 1
+      - name: Reload data and model (manual runs only)
+        if: github.event_name == 'workflow_dispatch'
+        run: curl -sS --fail-with-body -X POST --max-time 120 "$API/refresh"; echo
+      - name: Data endpoints
+        run: |
+          curl -sS --fail-with-body "$API/" | tee root.json
+          curl -sS --fail-with-body "$API/years" | head -c 200; echo
+          curl -sS --fail-with-body "$API/daily?start=2026-01-01&end=2026-01-03&mode=bus" | head -c 300; echo
+          curl -sS --fail-with-body "$API/hourly?start=2019-02-01&end=2019-02-01&mode=subway&format=csv" | head -3
+      - name: Prediction with forecast weather
+        run: |
+          curl -sS --fail-with-body "$API/predict?mode=streetcar&route=504" | tee p1.json; echo
+          curl -sS "$API/health"; echo
+          python3 -c "import json; p=json.load(open('p1.json'))['predictions'][0]; print(p['weather_source'], p['risk_level'], p['expected_delay_minutes']); assert p['weather_source'] in ('forecast','observed')"
+      - name: Prediction with supplied weather (batch)
+        run: |
+          curl -sS --fail-with-body -X POST "$API/predict" -H 'content-type: application/json' \
+            -d '{"items":[{"mode":"bus","route":"35","datetime":"2026-02-02T08:00","weather":{"temp_c":-8,"snowfall_cm":2.5,"snowfall_24h_cm":15}},{"mode":"subway","route":"1","datetime":"2026-02-02T08:00","weather":{"temp_c":5}}]}' | tee p2.json; echo
+          curl -sS --fail-with-body "$API/predict/next24?mode=bus" | python3 -c "import json,sys; print(len(json.load(sys.stdin)['predictions']), 'hours')"
+          curl -sS --fail-with-body "$API/model" | head -c 300; echo

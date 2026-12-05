@@ -1,0 +1,40 @@
+name: refresh data
+on:
+  schedule:
+    - cron: "0 11 * * *"   # daily, 6-7 AM Toronto
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ".[model]"
+      - run: python scripts/build_data.py dist
+      - name: Train the serving model behind /predict
+        run: python scripts/train_model.py dist dist/model
+      - name: Train the per-line model (route answers in /predict)
+        run: |
+          # game schedules and five-point weather come from the weekly sources workflow (optional inputs)
+          for f in events weather_points; do
+            curl -fsSL -o dist/$f.parquet https://github.com/${{ github.repository }}/releases/download/data-latest/$f.parquet || true
+          done
+          python scripts/train_lines.py dist dist/model
+      - name: Publish to the data-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view data-latest >/dev/null 2>&1 || \
+            gh release create data-latest --title "Latest data" --notes "Rebuilt daily by the refresh data workflow."
+          rm -f dist/events.parquet dist/weather_points.parquet   # published by sources.yml
+          gh release upload data-latest dist/*.* dist/model/* --clobber
+          # older JSON model files are superseded by .ubj
+          for f in model_n_incidents.json model_delay_min_total.json; do gh release delete-asset data-latest "$f" -y 2>/dev/null || true; done
+      - name: Tell the live API to reload (best effort; free instances may be asleep)
+        run: |
+          curl -fsS -X POST --max-time 120 https://ttc-weather-api.onrender.com/refresh || \
+            (sleep 60; curl -fsS -X POST --max-time 120 https://ttc-weather-api.onrender.com/refresh) || true

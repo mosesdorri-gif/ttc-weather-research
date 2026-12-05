@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: ttc-weather-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: REFRESH_HOURS
+        value: "6"
+      - key: MAX_ROWS
+        value: "150000"

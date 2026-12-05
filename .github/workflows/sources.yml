@@ -1,0 +1,22 @@
+name: refresh events and multi-point weather
+on:
+  schedule:
+    - cron: "0 9 * * 1"   # weekly
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  events:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install .
+      - run: python scripts/fetch_events.py dist
+      - name: Multi-point weather history (five points across the city)
+        run: python scripts/build_points.py dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload data-latest dist/events.parquet dist/weather_points.parquet --clobber

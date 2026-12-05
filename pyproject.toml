@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ttc-weather"
+version = "0.4.0"
+description = "TTC subway, bus and streetcar delay logs merged with hourly Toronto weather"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["pandas>=2.0", "numpy", "requests", "openpyxl", "pyarrow", "holidays"]
+
+[project.optional-dependencies]
+model = ["xgboost-cpu", "scikit-learn"]
+api = ["fastapi", "uvicorn", "xgboost-cpu"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

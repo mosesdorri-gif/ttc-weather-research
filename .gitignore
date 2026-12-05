@@ -1,0 +1,6 @@
+__pycache__/
+*.egg-info/
+ttc_weather_cache/
+ttc_weather_data/
+.ipynb_checkpoints/
+build/
