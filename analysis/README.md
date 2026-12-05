@@ -11,7 +11,7 @@ Sample: TTC delay records, January 2014 to October 2026 (1.26 million incidents)
 | `appendix_high_delay_classification/` | `TTC_appendix_high_delay_classification.ipynb` | **Appendix. Classification of High-Delay Hours and Days.** Next-hour and day-ahead classifiers with lagged features. |
 | (this folder) | `predictive_performance_benchmarks.md` | Tables B1 to B6: predictive performance of all models, with the reported values of Tian et al. where a matched design exists. |
 
-Each folder holds the clean notebook, an `_executed` copy with all outputs (figures included), and the `tables/` it exports; running a notebook also writes its `figures/`. The deployed forecasting model is trained by `../scripts/train_model.py` and `../scripts/train_lines.py`.
+Each folder holds one notebook, saved with all outputs (figures included) so it reads on GitHub and still runs top to bottom, and the `tables/` it exports; running a notebook also writes its `figures/`. The deployed forecasting model is trained by `../scripts/train_model.py` and `../scripts/train_lines.py`.
 
 ## Running in Colab
 
