@@ -26,5 +26,5 @@ jobs:
         run: |
           gh release view realtime-archive >/dev/null 2>&1 || \
             gh release create realtime-archive --title "Real-time vehicle archive" \
-              --notes "TTC GTFS-Realtime snapshots every 10 minutes: vehicles_DATE.parquet (positions) and lateness_DATE.parquet (per route delay summary). Times are Toronto local."
+              --notes "TTC GTFS-Realtime snapshots every 10 minutes: vehicles_DATE (positions), predictions_DATE (next-stop predicted times) and route_summary_DATE (vehicles and speed per route). Times are Toronto local."
           gh release upload realtime-archive rt/*.parquet --clobber

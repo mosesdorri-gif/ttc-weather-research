@@ -2,8 +2,10 @@
 Snapshot TTC real-time feeds (GTFS-Realtime, bustime.ttc.ca) and append them to daily archives.
 
   vehicles_YYYY-MM-DD.parquet   every bus/streetcar position: route, trip, lat/lon, speed, stop
-  lateness_YYYY-MM-DD.parquet   per route and snapshot: vehicles in service and the delay that
-                                the trip-updates feed reports at each trip's next stop
+  predictions_YYYY-MM-DD.parquet  each trip's predicted time at its next stop (lateness =
+                                  prediction minus the static GTFS schedule, computed offline)
+  route_summary_YYYY-MM-DD.parquet  per route and snapshot: vehicles in service, mean speed,
+                                  share of vehicles stopped
 
 TTC publishes these live only, so a history has to be built by archiving. Over time they give
 measured lateness and bunching (not just logged incidents) and a recent-delay signal that the
@@ -61,37 +63,38 @@ veh["snapshot"] = now
 for c in ("lat", "lon", "bearing", "speed_ms"):
     veh[c] = veh[c].astype("float32")
 
-# trip updates: delay at each trip's next stop
+# trip updates: TTC publishes predicted times rather than a delay field, so keep each trip's
+# next-stop prediction; lateness = prediction minus the static GTFS schedule, computed offline
 rows = []
 try:
     for e in feed("trips").entity:
         if not e.HasField("trip_update"):
             continue
         tu = e.trip_update
-        d = None
-        for s in tu.stop_time_update:
-            ev = s.arrival if s.HasField("arrival") else s.departure
-            if ev.HasField("delay"):
-                d = ev.delay
-                break
-        if d is None and tu.HasField("delay"):
-            d = tu.delay
-        rows.append({"route_id": tu.trip.route_id, "trip_id": tu.trip.trip_id, "delay_s": d})
+        if not tu.stop_time_update:
+            continue
+        st = tu.stop_time_update[0]
+        ev = st.arrival if st.HasField("arrival") else st.departure
+        rows.append({"route_id": tu.trip.route_id, "trip_id": tu.trip.trip_id,
+                     "start_date": tu.trip.start_date or None,
+                     "vehicle_id": tu.vehicle.id or None, "stop_id": st.stop_id or None,
+                     "stop_sequence": st.stop_sequence if st.HasField("stop_sequence") else None,
+                     "predicted_time": ev.time if ev.HasField("time") else None,
+                     "delay_s": ev.delay if ev.HasField("delay") else None,
+                     "n_stop_updates": len(tu.stop_time_update)})
 except Exception as e:  # noqa: BLE001
     print("trip updates unavailable:", type(e).__name__, e)
-tu = pd.DataFrame(rows, columns=["route_id", "trip_id", "delay_s"])
+pred = pd.DataFrame(rows, columns=["route_id", "trip_id", "start_date", "vehicle_id", "stop_id",
+                                   "stop_sequence", "predicted_time", "delay_s", "n_stop_updates"])
+pred["predicted_time"] = ts(pred["predicted_time"])
+pred["snapshot"] = now
 
+# per route summary: vehicles in service and speed (a quick live congestion signal)
 g = veh.groupby("route_id")
-late = pd.DataFrame({"vehicles": g.size(), "mean_speed_ms": g["speed_ms"].mean()})
-if len(tu) and tu["delay_s"].notna().any():
-    t = tu.dropna(subset=["delay_s"]).groupby("route_id")["delay_s"]
-    late["trips_with_delay"] = t.size()
-    late["median_delay_s"] = t.median()
-    late["mean_delay_s"] = t.mean()
-    late["share_late_5min"] = t.apply(lambda s: float((s >= 300).mean()))
-late = late.reset_index().assign(snapshot=now)
-print(f"{len(veh):,} vehicles on {veh['route_id'].nunique()} routes; "
-      f"{tu['delay_s'].notna().sum():,} trips with a delay value")
+summary = pd.DataFrame({"vehicles": g.size(), "mean_speed_ms": g["speed_ms"].mean(),
+                        "share_stopped": g["speed_ms"].apply(lambda v: float((v < 0.5).mean()))})
+summary = summary.reset_index().assign(snapshot=now)
+print(f"{len(veh):,} vehicles on {veh['route_id'].nunique()} routes; {len(pred):,} trip predictions")
 
 
 def append(df, name):
@@ -107,4 +110,5 @@ def append(df, name):
 
 
 append(veh, "vehicles")
-append(late, "lateness")
+append(pred, "predictions")
+append(summary, "route_summary")
