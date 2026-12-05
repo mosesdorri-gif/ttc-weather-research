@@ -1,0 +1,30 @@
+name: archive real-time vehicles
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # every 10 minutes (GitHub may delay or skip runs at busy times)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: realtime-archive   # one run at a time, so daily files are appended in order
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas pyarrow requests gtfs-realtime-bindings
+      - name: Snapshot TTC GTFS-Realtime feeds
+        run: python scripts/archive_realtime.py rt https://github.com/${{ github.repository }}/releases/download/realtime-archive
+      - name: Publish to the realtime-archive release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view realtime-archive >/dev/null 2>&1 || \
+            gh release create realtime-archive --title "Real-time vehicle archive" \
+              --notes "TTC GTFS-Realtime snapshots every 10 minutes: vehicles_DATE.parquet (positions) and lateness_DATE.parquet (per route delay summary). Times are Toronto local."
+          gh release upload realtime-archive rt/*.parquet --clobber
