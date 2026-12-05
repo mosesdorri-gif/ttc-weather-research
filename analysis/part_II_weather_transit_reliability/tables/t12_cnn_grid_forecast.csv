@@ -1,0 +1,9 @@
+,all test days,all test days,all test days,weather-event days (n=43),weather-event days (n=43),weather-event days (n=43)
+,cell MAE,cell Poisson deviance,city-total MAE,cell MAE,cell Poisson deviance,city-total MAE
+Historical mean (cell x weekday),0.4779,0.8952,29.3227,0.5275,1.0154,49.5211
+Same day last week,0.5674,3.8291,27.7862,0.6224,4.3619,42.2558
+"CNN, no weather",0.5003,0.8329,23.4483,0.543,0.9054,31.6121
+Pixel-wise 1x1 + weather,0.4947,0.8325,22.0096,0.5428,0.8946,29.049
+CNN + weather,0.4962,0.8261,21.2544,0.5516,0.8823,32.5981
+CNN + weather + spatial weather,0.4921,0.8245,19.6045,0.5396,0.8781,26.8364
+CNN + weather + spatial weather + GIS,0.499,0.8252,22.2118,0.5585,0.88,35.6477

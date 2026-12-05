@@ -1,0 +1,4 @@
+mode,incidents,share_with_delay,median_delay_min,p90_delay_min,routes,locations,hourly_delays_mean,hourly_delays_var,hourly_delays_zero_share
+subway,272776,0.347,5.0,12.0,6,2245,0.84,1.231,0.501
+bus,817733,0.954,10.0,28.0,498,117556,6.913,57.177,0.075
+streetcar,172768,0.921,9.0,28.0,159,21013,1.414,3.065,0.358

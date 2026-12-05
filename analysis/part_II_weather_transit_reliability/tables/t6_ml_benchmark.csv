@@ -1,0 +1,8 @@
+,all test hours,all test hours,all test hours,weather-event hours,weather-event hours,weather-event hours
+,MAE,RMSE,Poisson deviance,MAE,RMSE,Poisson deviance
+seasonal_naive,1.961,3.3616,9.6836,2.3583,4.0961,11.5747
+historical_mean,1.7316,2.9592,1.8226,1.9116,3.4015,2.0888
+nb_glm_weather,1.5527,2.5733,1.6179,1.9,3.2223,1.843
+xgb_no_weather,1.4929,2.457,1.527,1.7769,3.2631,1.8552
+xgb_weather,1.4413,2.3596,1.4798,1.7216,2.9489,1.6496
+ann_weather,1.4341,2.3581,1.473,1.7505,3.0416,1.6897

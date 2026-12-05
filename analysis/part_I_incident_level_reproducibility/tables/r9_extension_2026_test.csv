@@ -1,0 +1,16 @@
+mode,model,train records,test records,RMSE (min),MAE (min),RMSE vs training mean (%)
+subway,Training mean,247841,24935,13.222,3.322,0.0
+subway,Training median,247841,24935,13.447,2.449,1.698
+subway,"XGBoost, calendar only",247841,24935,13.428,3.296,1.559
+subway,"XGBoost, calendar + hourly weather",247841,24935,13.292,3.494,0.524
+subway,"LSTM, calendar + hourly weather",247841,24935,13.202,3.335,-0.152
+bus,Training mean,767720,49550,59.563,18.428,0.0
+bus,Training median,767720,49550,60.903,16.538,2.249
+bus,"XGBoost, calendar only",767720,49550,60.272,18.987,1.191
+bus,"XGBoost, calendar + hourly weather",767720,49550,66.416,21.082,11.505
+bus,"LSTM, calendar + hourly weather",767720,49550,59.682,19.569,0.2
+streetcar,Training mean,161262,11427,39.957,14.692,0.0
+streetcar,Training median,161262,11427,40.919,13.587,2.409
+streetcar,"XGBoost, calendar only",161262,11427,40.468,15.594,1.28
+streetcar,"XGBoost, calendar + hourly weather",161262,11427,40.205,15.842,0.621
+streetcar,"LSTM, calendar + hourly weather",161262,11427,39.943,15.003,-0.035

@@ -1,0 +1,25 @@
+system,split,model,RMSE (min),MAE (min),RMSE vs training mean (%)
+SRT,random 80/20,Training mean,25.1,6.44,0.0
+SRT,random 80/20,Training median,25.31,6.0,0.837
+SRT,random 80/20,LSTM,25.11,6.31,0.04
+SRT,random 80/20,Decision tree,25.43,6.76,1.315
+SRT,random 80/20,Random forest,25.06,6.68,-0.159
+SRT,random 80/20,SVR,25.32,5.94,0.876
+SUB,random 80/20,Training mean,7.65,2.96,0.0
+SUB,random 80/20,Training median,7.95,2.18,3.922
+SUB,random 80/20,LSTM,7.65,3.03,0.0
+SUB,random 80/20,Decision tree,7.64,2.94,-0.131
+SUB,random 80/20,Random forest,7.64,2.93,-0.131
+SUB,random 80/20,SVR,7.73,2.55,1.046
+SRT,chronological 80/20,Training mean,23.899,7.006,0.0
+SRT,chronological 80/20,Training median,24.036,6.035,0.574
+SRT,chronological 80/20,LSTM,24.033,6.168,0.559
+SRT,chronological 80/20,Decision tree,24.104,7.363,0.856
+SRT,chronological 80/20,Random forest,23.911,7.164,0.047
+SRT,chronological 80/20,SVR,23.975,6.096,0.314
+SUB,chronological 80/20,Training mean,9.953,3.527,0.0
+SUB,chronological 80/20,Training median,10.4,3.342,4.493
+SUB,chronological 80/20,LSTM,9.948,3.526,-0.05
+SUB,chronological 80/20,Decision tree,9.951,3.513,-0.021
+SUB,chronological 80/20,Random forest,9.948,3.498,-0.052
+SUB,chronological 80/20,SVR,10.116,3.443,1.634

@@ -1,0 +1,9 @@
+,mode,margin,"coverage, raw quantiles","coverage, calibrated",mean interval width,coverage in weather-event hours
+line-hours (next-hour model),subway,0.0,0.915,0.915,0.663,0.894
+line-hours (next-hour model),bus,0.0,0.924,0.924,0.028,0.91
+line-hours (next-hour model),streetcar,0.0,0.922,0.922,0.136,0.919
+line-hours (next-hour model),all,,0.922,0.922,0.107,0.911
+mode-hours (day-ahead model),subway,-0.02,0.892,0.808,1.663,0.768
+mode-hours (day-ahead model),bus,0.07,0.779,0.803,6.438,0.777
+mode-hours (day-ahead model),streetcar,-0.01,0.884,0.849,2.309,0.803
+mode-hours (day-ahead model),all,,0.852,0.82,3.47,0.782

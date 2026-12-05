@@ -1,0 +1,21 @@
+group,spec,term,irr,lo,hi,p
+surface (bus + streetcar),A: cell + calendar FE,snow_cm,1.0229,1.0094,1.0365,0.0008
+surface (bus + streetcar),A: cell + calendar FE,precip_mm,1.0044,1.0028,1.0061,0.0
+surface (bus + streetcar),A: cell + calendar FE,cold,1.2367,1.1897,1.2856,0.0
+surface (bus + streetcar),A: cell + calendar FE,gust_kmh,1.001,1.0003,1.0017,0.008
+surface (bus + streetcar),B: cell + date FE (same-day comparison),snow_cm,1.0741,1.0309,1.1191,0.0006
+surface (bus + streetcar),B: cell + date FE (same-day comparison),precip_mm,0.994,0.9886,0.9993,0.0276
+surface (bus + streetcar),B: cell + date FE (same-day comparison),cold,1.0114,0.9418,1.0861,0.7558
+surface (bus + streetcar),B: cell + date FE (same-day comparison),gust_kmh,1.0048,1.0026,1.007,0.0
+surface (bus + streetcar),C: B + snow x major roads,snow_cm,1.0858,1.0418,1.1316,0.0001
+surface (bus + streetcar),C: B + snow x major roads,snow_x_major,0.9918,0.9863,0.9973,0.0036
+subway,A: cell + calendar FE,snow_cm,1.0204,1.0109,1.03,0.0
+subway,A: cell + calendar FE,precip_mm,1.0028,1.0009,1.0046,0.0042
+subway,A: cell + calendar FE,cold,1.2063,1.1536,1.2614,0.0
+subway,A: cell + calendar FE,gust_kmh,1.0007,1.0,1.0015,0.0565
+subway,B: cell + date FE (same-day comparison),snow_cm,0.9894,0.8993,1.0885,0.8263
+subway,B: cell + date FE (same-day comparison),precip_mm,1.0002,0.9888,1.0117,0.9747
+subway,B: cell + date FE (same-day comparison),cold,0.9693,0.8631,1.0886,0.5986
+subway,B: cell + date FE (same-day comparison),gust_kmh,0.9947,0.9898,0.9995,0.0304
+subway,C: B + snow x major roads,snow_cm,0.9855,0.8935,1.0869,0.7699
+subway,C: B + snow x major roads,snow_x_major,1.0034,0.9937,1.0132,0.4937

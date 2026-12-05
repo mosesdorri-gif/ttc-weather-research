@@ -1,0 +1,4 @@
+mode,seasonal_naive,historical_mean,nb_glm_weather,xgb_no_weather,xgb_weather,ann_weather
+subway,7.49,8.36,5.83,5.6,5.36,5.63
+bus,31.56,39.22,26.91,26.4,21.5,20.93
+streetcar,8.15,8.63,6.72,6.07,5.96,5.78

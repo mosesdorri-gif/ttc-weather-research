@@ -1,0 +1,22 @@
+term,df,GVIF,GVIF^(1/(2df))
+temperature bins,10,15.996,1.149
+hod_day (FE),71,1.46,1.003
+month (FE),11,14.316,1.129
+year (FE),12,11.166,1.106
+rain_light,1,1.364,1.168
+rain_heavy,1,1.16,1.077
+snow_light,1,1.557,1.248
+snow_heavy,1,1.427,1.195
+icing,1,1.102,1.05
+high_wind,1,1.043,1.021
+snow_on_ground,1,2.604,1.614
+snowfall_cm_lag1_3,1,2.282,1.511
+snowfall_cm_lag4_12,1,1.457,1.207
+snowfall_cm_lag13_24,1,1.174,1.084
+rain_mm_lag1_3,1,1.492,1.222
+rain_mm_lag4_12,1,1.271,1.127
+rain_mm_lag13_24,1,1.103,1.05
+snowfall_cm_lead6_12,1,1.096,1.047
+rain_mm_lead6_12,1,1.061,1.03
+holiday,1,1.173,1.083
+covid,1,10.174,3.19

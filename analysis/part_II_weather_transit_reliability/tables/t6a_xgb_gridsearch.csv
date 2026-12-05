@@ -1,0 +1,4 @@
+params,n_resources,std_test_score,cv_poisson_deviance
+"{'colsample_bytree': 0.6, 'learning_rate': 0.03, 'max_depth': 6, 'min_child_weight': 5, 'n_estimators': 600}",314982,0.1367,1.6218
+"{'colsample_bytree': 0.6, 'learning_rate': 0.03, 'max_depth': 8, 'min_child_weight': 20, 'n_estimators': 600}",314982,0.142,1.6234
+"{'colsample_bytree': 0.6, 'learning_rate': 0.03, 'max_depth': 6, 'min_child_weight': 20, 'n_estimators': 600}",314982,0.1383,1.6241

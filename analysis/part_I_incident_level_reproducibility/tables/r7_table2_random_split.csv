@@ -1,0 +1,13 @@
+system,split,model,RMSE (min),MAE (min),RMSE (s),MAE (s),Tian RMSE (s),Tian MAE (s)
+SRT,random 80/20,Training mean,25.1,6.44,1505.86,386.36,,
+SRT,random 80/20,Training median,25.31,6.0,1518.89,360.0,,
+SRT,random 80/20,LSTM,25.11,6.31,1506.54,378.83,409.2,47.6
+SRT,random 80/20,Decision tree,25.43,6.76,1525.57,405.52,442.8,85.6
+SRT,random 80/20,Random forest,25.06,6.68,1503.34,401.05,420.0,75.0
+SRT,random 80/20,SVR,25.32,5.94,1519.1,356.19,421.8,49.1
+SUB,random 80/20,Training mean,7.65,2.96,458.71,177.56,,
+SUB,random 80/20,Training median,7.95,2.18,477.05,131.02,,
+SUB,random 80/20,LSTM,7.65,3.03,458.81,181.97,1150.2,151.4
+SUB,random 80/20,Decision tree,7.64,2.94,458.53,176.59,1163.4,151.6
+SUB,random 80/20,Random forest,7.64,2.93,458.24,175.84,1162.8,152.8
+SUB,random 80/20,SVR,7.73,2.55,463.69,153.13,1162.2,153.5

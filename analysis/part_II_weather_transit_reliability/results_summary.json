@@ -1,0 +1,367 @@
+{
+  "data": {
+    "window": "2014-01-01 to 2026-10-31",
+    "incidents": 1263277,
+    "geocoded_share": {
+      "subway": 0.929,
+      "bus": 0.529,
+      "streetcar": 0.573
+    }
+  },
+  "nb_irr_heavy_snow": {
+    "subway": "1.07 [0.88, 1.30]",
+    "bus": "1.43 [1.21, 1.67]",
+    "streetcar": "1.49 [1.26, 1.76]"
+  },
+  "nb_irr_heavy_rain": {
+    "subway": "1.10 [1.00, 1.21]",
+    "bus": "1.21 [1.14, 1.28]",
+    "streetcar": "1.11 [1.02, 1.22]"
+  },
+  "nb_irr_temp_le_-15": {
+    "subway": "1.47 [1.34, 1.62]",
+    "bus": "1.48 [1.37, 1.60]",
+    "streetcar": "1.75 [1.52, 2.02]"
+  },
+  "nb_irr_temp_ge_30": {
+    "subway": "1.19 [1.08, 1.30]",
+    "bus": "1.27 [1.13, 1.43]",
+    "streetcar": "1.14 [1.03, 1.27]"
+  },
+  "placebo_future_snow": {
+    "subway": "1.00 [0.99, 1.02]",
+    "bus": "1.00 [0.99, 1.02]",
+    "streetcar": "1.00 [0.98, 1.02]"
+  },
+  "snow24_ge10cm_irr": {
+    "subway": "1.40 [1.21, 1.61]",
+    "bus": "1.70 [1.45, 1.99]",
+    "streetcar": "1.73 [1.48, 2.02]"
+  },
+  "intensive_margin_heavy_snow_pct": {
+    "subway": "-2.6% [-14.8, +11.3]",
+    "bus": "+17.3% [+8.0, +27.5]",
+    "streetcar": "+11.7% [+0.6, +24.0]"
+  },
+  "ml_test_poisson_deviance": {
+    "all test hours": {
+      "seasonal_naive": 9.6836,
+      "historical_mean": 1.8226,
+      "nb_glm_weather": 1.6179,
+      "xgb_no_weather": 1.527,
+      "xgb_weather": 1.4798,
+      "ann_weather": 1.473
+    },
+    "weather-event hours": {
+      "seasonal_naive": 11.5747,
+      "historical_mean": 2.0888,
+      "nb_glm_weather": 1.843,
+      "xgb_no_weather": 1.8552,
+      "xgb_weather": 1.6496,
+      "ann_weather": 1.6897
+    }
+  },
+  "ml_weather_gain_bootstrap": {
+    "all hours": {
+      "deviance_gain": 0.0472,
+      "lo": 0.0225,
+      "hi": 0.0804
+    },
+    "weather-event hours": {
+      "deviance_gain": 0.2056,
+      "lo": 0.0238,
+      "hi": 0.4782
+    },
+    "subway (all)": {
+      "deviance_gain": 0.0117,
+      "lo": 0.0006,
+      "hi": 0.0258
+    },
+    "bus (all)": {
+      "deviance_gain": 0.1318,
+      "lo": 0.0713,
+      "hi": 0.2213
+    },
+    "streetcar (all)": {
+      "deviance_gain": -0.0018,
+      "lo": -0.0083,
+      "hi": 0.0065
+    },
+    "subway (events)": {
+      "deviance_gain": 0.11,
+      "lo": 0.0302,
+      "hi": 0.2188
+    },
+    "bus (events)": {
+      "deviance_gain": 0.4768,
+      "lo": 0.0221,
+      "hi": 1.1953
+    },
+    "streetcar (events)": {
+      "deviance_gain": 0.0299,
+      "lo": -0.0215,
+      "hi": 0.0958
+    }
+  },
+  "weather_regimes_K": 10,
+  "route_clusters_K": 2,
+  "route_cluster_silhouette": 0.387,
+  "spatial_snow_irr_per_cm": {
+    "surface (bus + streetcar) | A: cell + calendar FE": "1.023 [1.009, 1.036]",
+    "surface (bus + streetcar) | B: cell + date FE (same-day comparison)": "1.074 [1.031, 1.119]",
+    "surface (bus + streetcar) | C: B + snow x major roads": "1.086 [1.042, 1.132]",
+    "subway | A: cell + calendar FE": "1.020 [1.011, 1.030]",
+    "subway | B: cell + date FE (same-day comparison)": "0.989 [0.899, 1.088]",
+    "subway | C: B + snow x major roads": "0.985 [0.894, 1.087]"
+  },
+  "gvif_max_weather_term": 1.614,
+  "mechanism_irr": {
+    "subway | operator and scheduling | heavy snow": "0.61 [0.33, 1.13]",
+    "subway | operator and scheduling | snow on ground": "0.94 [0.84, 1.04]",
+    "subway | operator and scheduling | -15 \u00b0C or colder": "1.41 [1.02, 1.94]",
+    "subway | operator and scheduling | heavy rain": "0.98 [0.75, 1.27]",
+    "subway | operator and scheduling | icing proxy": "0.76 [0.49, 1.17]",
+    "subway | vehicle equipment | heavy snow": "0.87 [0.46, 1.65]",
+    "subway | vehicle equipment | snow on ground": "1.02 [0.93, 1.12]",
+    "subway | vehicle equipment | -15 \u00b0C or colder": "2.12 [1.70, 2.64]",
+    "subway | vehicle equipment | heavy rain": "1.43 [1.11, 1.84]",
+    "subway | vehicle equipment | icing proxy": "0.82 [0.58, 1.17]",
+    "subway | track, signals and power | heavy snow": "1.33 [0.91, 1.94]",
+    "subway | track, signals and power | snow on ground": "1.02 [0.95, 1.10]",
+    "subway | track, signals and power | -15 \u00b0C or colder": "1.33 [1.06, 1.68]",
+    "subway | track, signals and power | heavy rain": "1.06 [0.84, 1.33]",
+    "subway | track, signals and power | icing proxy": "0.98 [0.76, 1.27]",
+    "subway | passengers and security | heavy snow": "0.85 [0.62, 1.16]",
+    "subway | passengers and security | snow on ground": "1.02 [0.98, 1.06]",
+    "subway | passengers and security | -15 \u00b0C or colder": "1.15 [1.00, 1.33]",
+    "subway | passengers and security | heavy rain": "1.04 [0.91, 1.19]",
+    "subway | passengers and security | icing proxy": "0.91 [0.77, 1.09]",
+    "subway | other and unspecified | heavy snow": "1.39 [1.00, 1.93]",
+    "subway | other and unspecified | snow on ground": "1.10 [1.04, 1.16]",
+    "subway | other and unspecified | -15 \u00b0C or colder": "1.57 [1.33, 1.85]",
+    "subway | other and unspecified | heavy rain": "1.19 [0.99, 1.43]",
+    "subway | other and unspecified | icing proxy": "0.88 [0.71, 1.08]",
+    "bus | operator and scheduling | heavy snow": "1.44 [1.00, 2.06]",
+    "bus | operator and scheduling | snow on ground": "1.06 [0.94, 1.18]",
+    "bus | operator and scheduling | -15 \u00b0C or colder": "1.12 [0.88, 1.41]",
+    "bus | operator and scheduling | heavy rain": "1.09 [0.94, 1.27]",
+    "bus | operator and scheduling | icing proxy": "0.78 [0.63, 0.96]",
+    "bus | collisions and road blockages | heavy snow": "2.58 [1.86, 3.56]",
+    "bus | collisions and road blockages | snow on ground": "1.05 [0.99, 1.12]",
+    "bus | collisions and road blockages | -15 \u00b0C or colder": "1.35 [1.15, 1.60]",
+    "bus | collisions and road blockages | heavy rain": "1.31 [1.11, 1.54]",
+    "bus | collisions and road blockages | icing proxy": "1.02 [0.84, 1.24]",
+    "bus | vehicle equipment | heavy snow": "1.18 [0.92, 1.53]",
+    "bus | vehicle equipment | snow on ground": "1.06 [1.02, 1.11]",
+    "bus | vehicle equipment | -15 \u00b0C or colder": "1.40 [1.20, 1.64]",
+    "bus | vehicle equipment | heavy rain": "1.36 [1.25, 1.48]",
+    "bus | vehicle equipment | icing proxy": "0.93 [0.79, 1.08]",
+    "bus | passengers and security | heavy snow": "0.95 [0.70, 1.30]",
+    "bus | passengers and security | snow on ground": "1.04 [0.96, 1.13]",
+    "bus | passengers and security | -15 \u00b0C or colder": "0.78 [0.63, 0.96]",
+    "bus | passengers and security | heavy rain": "0.91 [0.80, 1.04]",
+    "bus | passengers and security | icing proxy": "0.92 [0.76, 1.11]",
+    "bus | other and unspecified | heavy snow": "3.25 [2.21, 4.78]",
+    "bus | other and unspecified | snow on ground": "1.01 [0.95, 1.07]",
+    "bus | other and unspecified | -15 \u00b0C or colder": "1.60 [1.35, 1.90]",
+    "bus | other and unspecified | heavy rain": "1.28 [1.12, 1.46]",
+    "bus | other and unspecified | icing proxy": "1.06 [0.86, 1.32]",
+    "streetcar | operator and scheduling | heavy snow": "1.43 [0.96, 2.13]",
+    "streetcar | operator and scheduling | snow on ground": "1.01 [0.89, 1.14]",
+    "streetcar | operator and scheduling | -15 \u00b0C or colder": "1.44 [1.01, 2.06]",
+    "streetcar | operator and scheduling | heavy rain": "1.05 [0.87, 1.28]",
+    "streetcar | operator and scheduling | icing proxy": "0.97 [0.75, 1.26]",
+    "streetcar | collisions and road blockages | heavy snow": "2.49 [1.80, 3.44]",
+    "streetcar | collisions and road blockages | snow on ground": "0.97 [0.88, 1.06]",
+    "streetcar | collisions and road blockages | -15 \u00b0C or colder": "1.76 [1.35, 2.29]",
+    "streetcar | collisions and road blockages | heavy rain": "0.82 [0.60, 1.12]",
+    "streetcar | collisions and road blockages | icing proxy": "0.86 [0.61, 1.21]",
+    "streetcar | vehicle equipment | heavy snow": "1.74 [1.15, 2.62]",
+    "streetcar | vehicle equipment | snow on ground": "1.02 [0.92, 1.14]",
+    "streetcar | vehicle equipment | -15 \u00b0C or colder": "1.79 [1.28, 2.49]",
+    "streetcar | vehicle equipment | heavy rain": "1.55 [1.19, 2.01]",
+    "streetcar | vehicle equipment | icing proxy": "0.58 [0.37, 0.91]",
+    "streetcar | passengers and security | heavy snow": "1.07 [0.75, 1.52]",
+    "streetcar | passengers and security | snow on ground": "0.99 [0.93, 1.06]",
+    "streetcar | passengers and security | -15 \u00b0C or colder": "1.07 [0.85, 1.36]",
+    "streetcar | passengers and security | heavy rain": "1.00 [0.85, 1.18]",
+    "streetcar | passengers and security | icing proxy": "1.08 [0.84, 1.40]",
+    "streetcar | other and unspecified | heavy snow": "1.10 [0.77, 1.57]",
+    "streetcar | other and unspecified | snow on ground": "0.94 [0.85, 1.03]",
+    "streetcar | other and unspecified | -15 \u00b0C or colder": "1.52 [1.19, 1.94]",
+    "streetcar | other and unspecified | heavy rain": "0.95 [0.72, 1.24]",
+    "streetcar | other and unspecified | icing proxy": "0.96 [0.72, 1.28]"
+  },
+  "passenger_hours_per_year_central": {
+    "subway": 94792.0,
+    "bus": 53190.0,
+    "streetcar": 29596.0,
+    "all modes": 177578.0
+  },
+  "passenger_hours_per_day": {
+    "all days": 499.0,
+    "days with 10 cm or more of snowfall": 6014.0
+  },
+  "ann_selected": "no regularisation, 256-128-64 units",
+  "ann_architecture": {
+    "64": 1.5299,
+    "128": 1.5293,
+    "256": 1.5119,
+    "64-32": 1.4789,
+    "128-64": 1.4772,
+    "256-128": 1.4823,
+    "64-32-16": 1.4799,
+    "128-64-32": 1.4725,
+    "256-128-64": 1.4699
+  },
+  "line_models": {
+    "all test hours | MAE": {
+      "historical mean": 0.2035,
+      "day-ahead, no weather": 0.1939,
+      "day-ahead + weather": 0.1923,
+      "next-hour, no weather": 0.1906,
+      "next-hour + weather": 0.1902
+    },
+    "all test hours | Poisson deviance": {
+      "historical mean": 0.4841,
+      "day-ahead, no weather": 0.4692,
+      "day-ahead + weather": 0.4675,
+      "next-hour, no weather": 0.4666,
+      "next-hour + weather": 0.4651
+    },
+    "weather-event hours | MAE": {
+      "historical mean": 0.2261,
+      "day-ahead, no weather": 0.2202,
+      "day-ahead + weather": 0.2258,
+      "next-hour, no weather": 0.2196,
+      "next-hour + weather": 0.2259
+    },
+    "weather-event hours | Poisson deviance": {
+      "historical mean": 0.558,
+      "day-ahead, no weather": 0.5471,
+      "day-ahead + weather": 0.5349,
+      "next-hour, no weather": 0.5376,
+      "next-hour + weather": 0.5292
+    }
+  },
+  "most_snow_sensitive_lines": {
+    "BU 95": 1.5190000534057617,
+    "ST 509": 1.4780000448226929,
+    "BU 939": 1.4529999494552612,
+    "BU 116": 1.4509999752044678,
+    "ST 511": 1.434999942779541,
+    "BU 102": 1.4299999475479126,
+    "BU 53": 1.4210000038146973,
+    "BU 25": 1.4170000553131104,
+    "ST 506": 1.4049999713897705,
+    "BU 47": 1.4040000438690186
+  },
+  "prediction_intervals_80": {
+    "line-hours (next-hour model) | subway": 0.915,
+    "line-hours (next-hour model) | bus": 0.924,
+    "line-hours (next-hour model) | streetcar": 0.922,
+    "line-hours (next-hour model) | all": 0.922,
+    "mode-hours (day-ahead model) | subway": 0.808,
+    "mode-hours (day-ahead model) | bus": 0.803,
+    "mode-hours (day-ahead model) | streetcar": 0.849,
+    "mode-hours (day-ahead model) | all": 0.82
+  },
+  "cnn_grid": {
+    "all test days | cell MAE": {
+      "Historical mean (cell x weekday)": 0.4778999984264374,
+      "Same day last week": 0.5673999786376953,
+      "CNN, no weather": 0.5002999901771545,
+      "Pixel-wise 1x1 + weather": 0.49470001459121704,
+      "CNN + weather": 0.49619999527931213,
+      "CNN + weather + spatial weather": 0.4921000003814697,
+      "CNN + weather + spatial weather + GIS": 0.49900001287460327
+    },
+    "all test days | cell Poisson deviance": {
+      "Historical mean (cell x weekday)": 0.8952000141143799,
+      "Same day last week": 3.8290998935699463,
+      "CNN, no weather": 0.8328999876976013,
+      "Pixel-wise 1x1 + weather": 0.8324999809265137,
+      "CNN + weather": 0.8260999917984009,
+      "CNN + weather + spatial weather": 0.8245000243186951,
+      "CNN + weather + spatial weather + GIS": 0.8252000212669373
+    },
+    "all test days | city-total MAE": {
+      "Historical mean (cell x weekday)": 29.32270050048828,
+      "Same day last week": 27.78619956970215,
+      "CNN, no weather": 23.448299407958984,
+      "Pixel-wise 1x1 + weather": 22.009599685668945,
+      "CNN + weather": 21.2544002532959,
+      "CNN + weather + spatial weather": 19.60449981689453,
+      "CNN + weather + spatial weather + GIS": 22.21179962158203
+    },
+    "weather-event days (n=43) | cell MAE": {
+      "Historical mean (cell x weekday)": 0.5274999737739563,
+      "Same day last week": 0.6223999857902527,
+      "CNN, no weather": 0.5429999828338623,
+      "Pixel-wise 1x1 + weather": 0.5428000092506409,
+      "CNN + weather": 0.5515999794006348,
+      "CNN + weather + spatial weather": 0.5396000146865845,
+      "CNN + weather + spatial weather + GIS": 0.5584999918937683
+    },
+    "weather-event days (n=43) | cell Poisson deviance": {
+      "Historical mean (cell x weekday)": 1.0154000520706177,
+      "Same day last week": 4.3618998527526855,
+      "CNN, no weather": 0.9053999781608582,
+      "Pixel-wise 1x1 + weather": 0.894599974155426,
+      "CNN + weather": 0.8823000192642212,
+      "CNN + weather + spatial weather": 0.8780999779701233,
+      "CNN + weather + spatial weather + GIS": 0.8799999952316284
+    },
+    "weather-event days (n=43) | city-total MAE": {
+      "Historical mean (cell x weekday)": 49.52109909057617,
+      "Same day last week": 42.25579833984375,
+      "CNN, no weather": 31.61210060119629,
+      "Pixel-wise 1x1 + weather": 29.048999786376953,
+      "CNN + weather": 32.59809875488281,
+      "CNN + weather + spatial weather": 26.83639907836914,
+      "CNN + weather + spatial weather + GIS": 35.647701263427734
+    }
+  },
+  "cnn_ablation": {
+    "spatial context (1x1 -> 3x3) / all days": {
+      "deviance_gain": 0.006399999838322401,
+      "lo": 0.0038999998942017555,
+      "hi": 0.009200000204145908
+    },
+    "spatial context (1x1 -> 3x3) / event days": {
+      "deviance_gain": 0.012299999594688416,
+      "lo": 0.0019000000320374966,
+      "hi": 0.0272000003606081
+    },
+    "city-wide weather (no -> yes) / all days": {
+      "deviance_gain": 0.006899999920278788,
+      "lo": 0.0027000000700354576,
+      "hi": 0.013399999588727951
+    },
+    "city-wide weather (no -> yes) / event days": {
+      "deviance_gain": 0.023099999874830246,
+      "lo": -0.0052999998442828655,
+      "hi": 0.06790000200271606
+    },
+    "spatial weather maps (no -> yes) / all days": {
+      "deviance_gain": 0.0015999999595806003,
+      "lo": -0.0006000000284984708,
+      "hi": 0.0035000001080334187
+    },
+    "spatial weather maps (no -> yes) / event days": {
+      "deviance_gain": 0.004100000020116568,
+      "lo": -0.009100000374019146,
+      "hi": 0.0142000000923872
+    },
+    "GIS layers (no -> yes) / all days": {
+      "deviance_gain": -0.000699999975040555,
+      "lo": -0.0034000000450760126,
+      "hi": 0.00279999990016222
+    },
+    "GIS layers (no -> yes) / event days": {
+      "deviance_gain": -0.0019000000320374966,
+      "lo": -0.017400000244379044,
+      "hi": 0.02070000022649765
+    }
+  }
+}

@@ -1,8 +1,11 @@
-# ttc-weather
+# ttc-weather-research
 
 [![tests](https://github.com/mosesdorri-gif/ttc-weather-research/actions/workflows/tests.yml/badge.svg)](https://github.com/mosesdorri-gif/ttc-weather-research/actions/workflows/tests.yml) [![live smoke test](https://github.com/mosesdorri-gif/ttc-weather-research/actions/workflows/smoke.yml/badge.svg)](https://github.com/mosesdorri-gif/ttc-weather-research/actions/workflows/smoke.yml) [![refresh data](https://github.com/mosesdorri-gif/ttc-weather-research/actions/workflows/data.yml/badge.svg)](https://github.com/mosesdorri-gif/ttc-weather-research/actions/workflows/data.yml)
 
 TTC subway, bus and streetcar delay logs (City of Toronto Open Data) merged with hourly Toronto weather (Open-Meteo), as a Python package and a REST API.
+
+## Research analysis
+The paper's analysis notebooks are in [`analysis/`](analysis/README.md): Part I (incident-level delay prediction and climate trends, a reproducibility assessment), Part II (weather and transit reliability), an appendix on classifying high-delay hours and days, and the [predictive performance benchmarks](analysis/predictive_performance_benchmarks.md).
 
 ## Use it in Colab or any notebook
 [Open the quick-start in Colab](https://colab.research.google.com/github/mosesdorri-gif/ttc-weather-research/blob/main/notebooks/quickstart_colab.ipynb)

@@ -1,0 +1,31 @@
+series,n,p,sen_slope,trend,records
+All delay: daily count,3287,0.0,-0.0036,decreasing,
+All delay: daily total minutes,3287,0.0,0.021,increasing,
+SUB MUFM <=5 min,3287,0.0174,0.0,decreasing,10.0
+SUB MUFM >5 min,3287,0.611,0.0,no trend,18.0
+SUB MUWEA <=5 min,3287,0.9751,0.0,no trend,155.0
+SUB MUWEA >5 min,3287,0.7869,0.0,no trend,26.0
+SUB PUSIS <=5 min,3287,0.1416,0.0,no trend,450.0
+SUB PUSIS >5 min,3287,0.8786,0.0,no trend,53.0
+SUB PUTD <=5 min,3287,0.9195,0.0,no trend,117.0
+SUB PUTD >5 min,3287,0.1214,0.0,no trend,28.0
+SUB PUTDN <=5 min,3287,0.6228,0.0,no trend,153.0
+SUB PUTDN >5 min,3287,0.7898,0.0,no trend,75.0
+SUB PUTIS <=5 min,3287,0.0214,0.0,decreasing,247.0
+SUB PUTIS >5 min,3287,0.3851,0.0,no trend,36.0
+SUB TUST <=5 min,3287,0.5982,0.0,no trend,230.0
+SUB TUST >5 min,3287,,,n/a,0.0
+SRT ERPR <=5 min,3287,0.4314,0.0,no trend,119.0
+SRT ERPR >5 min,3287,0.6378,0.0,no trend,88.0
+SRT ERTB <=5 min,3287,0.0058,0.0,decreasing,10.0
+SRT ERTB >5 min,3287,0.0049,0.0,decreasing,16.0
+SRT ERTC <=5 min,3287,0.1681,0.0,no trend,311.0
+SRT ERTC >5 min,3287,0.4487,0.0,no trend,193.0
+SRT MRWEA <=5 min,3287,0.0,0.0,increasing,303.0
+SRT MRWEA >5 min,3287,0.9205,0.0,no trend,49.0
+SRT PRSW <=5 min,3287,0.0067,0.0,increasing,8.0
+SRT PRSW >5 min,3287,0.9274,0.0,no trend,18.0
+SRT PRW <=5 min,3287,0.0028,0.0,decreasing,23.0
+SRT PRW >5 min,3287,0.9134,0.0,no trend,19.0
+SRT TRST <=5 min,3287,0.7495,0.0,no trend,103.0
+SRT TRST >5 min,3287,,,n/a,0.0

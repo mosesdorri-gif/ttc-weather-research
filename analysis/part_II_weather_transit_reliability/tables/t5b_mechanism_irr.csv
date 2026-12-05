@@ -1,0 +1,76 @@
+mode,cause group,condition,delays,irr,lo,hi,p
+subway,operator and scheduling,heavy snow,10568,0.6095,0.3276,1.1342,0.1182
+subway,operator and scheduling,snow on ground,10568,0.9355,0.8398,1.0421,0.2259
+subway,operator and scheduling,-15 °C or colder,10568,1.4053,1.0204,1.9353,0.0372
+subway,operator and scheduling,heavy rain,10568,0.9754,0.7465,1.2746,0.8554
+subway,operator and scheduling,icing proxy,10568,0.7597,0.4946,1.167,0.2095
+subway,vehicle equipment,heavy snow,7494,0.8694,0.4573,1.6526,0.6693
+subway,vehicle equipment,snow on ground,7494,1.0231,0.9321,1.1229,0.6311
+subway,vehicle equipment,-15 °C or colder,7494,2.121,1.7049,2.6386,0.0
+subway,vehicle equipment,heavy rain,7494,1.4256,1.1074,1.8351,0.0059
+subway,vehicle equipment,icing proxy,7494,0.821,0.5772,1.1677,0.2724
+subway,"track, signals and power",heavy snow,14619,1.3267,0.9058,1.943,0.1465
+subway,"track, signals and power",snow on ground,14619,1.0239,0.9503,1.1033,0.5345
+subway,"track, signals and power",-15 °C or colder,14619,1.333,1.0608,1.6752,0.0137
+subway,"track, signals and power",heavy rain,14619,1.0553,0.838,1.3288,0.6473
+subway,"track, signals and power",icing proxy,14619,0.9794,0.758,1.2656,0.8738
+subway,passengers and security,heavy snow,36418,0.8492,0.6225,1.1584,0.3021
+subway,passengers and security,snow on ground,36418,1.0196,0.9769,1.0642,0.373
+subway,passengers and security,-15 °C or colder,36418,1.1528,0.9962,1.3341,0.0563
+subway,passengers and security,heavy rain,36418,1.0402,0.9075,1.1924,0.5714
+subway,passengers and security,icing proxy,36418,0.9148,0.771,1.0855,0.3077
+subway,other and unspecified,heavy snow,25434,1.3867,0.9986,1.9256,0.051
+subway,other and unspecified,snow on ground,25434,1.0965,1.0354,1.1612,0.0016
+subway,other and unspecified,-15 °C or colder,25434,1.572,1.3339,1.8525,0.0
+subway,other and unspecified,heavy rain,25434,1.19,0.9881,1.4331,0.0667
+subway,other and unspecified,icing proxy,25434,0.8757,0.7095,1.0808,0.2162
+bus,operator and scheduling,heavy snow,85783,1.4387,1.0049,2.0598,0.047
+bus,operator and scheduling,snow on ground,85783,1.0551,0.9423,1.1813,0.3524
+bus,operator and scheduling,-15 °C or colder,85783,1.1158,0.8846,1.4073,0.3549
+bus,operator and scheduling,heavy rain,85783,1.0899,0.9356,1.2695,0.2691
+bus,operator and scheduling,icing proxy,85783,0.7777,0.6287,0.962,0.0205
+bus,collisions and road blockages,heavy snow,40009,2.5775,1.8639,3.5643,0.0
+bus,collisions and road blockages,snow on ground,40009,1.0543,0.9943,1.1179,0.0768
+bus,collisions and road blockages,-15 °C or colder,40009,1.3541,1.1467,1.5992,0.0004
+bus,collisions and road blockages,heavy rain,40009,1.3079,1.1089,1.5427,0.0014
+bus,collisions and road blockages,icing proxy,40009,1.0215,0.843,1.2376,0.8284
+bus,vehicle equipment,heavy snow,73697,1.1834,0.9153,1.53,0.1989
+bus,vehicle equipment,snow on ground,73697,1.065,1.0199,1.112,0.0043
+bus,vehicle equipment,-15 °C or colder,73697,1.4037,1.1983,1.6444,0.0
+bus,vehicle equipment,heavy rain,73697,1.3581,1.2456,1.4807,0.0
+bus,vehicle equipment,icing proxy,73697,0.9253,0.7902,1.0835,0.3351
+bus,passengers and security,heavy snow,48219,0.9548,0.6991,1.304,0.7711
+bus,passengers and security,snow on ground,48219,1.0435,0.9639,1.1298,0.2928
+bus,passengers and security,-15 °C or colder,48219,0.775,0.6286,0.9556,0.0171
+bus,passengers and security,heavy rain,48219,0.9107,0.7991,1.0379,0.161
+bus,passengers and security,icing proxy,48219,0.9208,0.764,1.1098,0.3863
+bus,other and unspecified,heavy snow,49265,3.2499,2.2111,4.7768,0.0
+bus,other and unspecified,snow on ground,49265,1.0089,0.9484,1.0733,0.7781
+bus,other and unspecified,-15 °C or colder,49265,1.6022,1.3485,1.9035,0.0
+bus,other and unspecified,heavy rain,49265,1.2818,1.1228,1.4634,0.0002
+bus,other and unspecified,icing proxy,49265,1.0627,0.8582,1.3158,0.5772
+streetcar,operator and scheduling,heavy snow,25233,1.4288,0.9589,2.1289,0.0795
+streetcar,operator and scheduling,snow on ground,25233,1.0103,0.8916,1.1449,0.872
+streetcar,operator and scheduling,-15 °C or colder,25233,1.4378,1.0054,2.0561,0.0466
+streetcar,operator and scheduling,heavy rain,25233,1.054,0.8662,1.2824,0.5996
+streetcar,operator and scheduling,icing proxy,25233,0.9737,0.7543,1.2567,0.8375
+streetcar,collisions and road blockages,heavy snow,9218,2.4895,1.8023,3.4388,0.0
+streetcar,collisions and road blockages,snow on ground,9218,0.9665,0.8773,1.0648,0.4905
+streetcar,collisions and road blockages,-15 °C or colder,9218,1.7574,1.349,2.2894,0.0
+streetcar,collisions and road blockages,heavy rain,9218,0.8199,0.5998,1.1206,0.2129
+streetcar,collisions and road blockages,icing proxy,9218,0.8576,0.6057,1.2142,0.3865
+streetcar,vehicle equipment,heavy snow,7068,1.7391,1.1526,2.624,0.0084
+streetcar,vehicle equipment,snow on ground,7068,1.0222,0.9204,1.1354,0.6813
+streetcar,vehicle equipment,-15 °C or colder,7068,1.7866,1.2826,2.4888,0.0006
+streetcar,vehicle equipment,heavy rain,7068,1.5476,1.1909,2.0111,0.0011
+streetcar,vehicle equipment,icing proxy,7068,0.5802,0.3707,0.9082,0.0172
+streetcar,passengers and security,heavy snow,19297,1.0701,0.755,1.5168,0.7034
+streetcar,passengers and security,snow on ground,19297,0.994,0.9295,1.063,0.8612
+streetcar,passengers and security,-15 °C or colder,19297,1.074,0.8496,1.3576,0.5507
+streetcar,passengers and security,heavy rain,19297,0.9998,0.8468,1.1804,0.9981
+streetcar,passengers and security,icing proxy,19297,1.083,0.8385,1.3987,0.5414
+streetcar,other and unspecified,heavy snow,12051,1.1018,0.7716,1.5733,0.5938
+streetcar,other and unspecified,snow on ground,12051,0.9383,0.8529,1.0322,0.1904
+streetcar,other and unspecified,-15 °C or colder,12051,1.5178,1.1878,1.9396,0.0009
+streetcar,other and unspecified,heavy rain,12051,0.9454,0.7187,1.2437,0.6883
+streetcar,other and unspecified,icing proxy,12051,0.9589,0.7183,1.2801,0.7759

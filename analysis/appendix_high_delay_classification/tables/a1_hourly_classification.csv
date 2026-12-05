@@ -1,0 +1,6 @@
+model,ROC-AUC,PR-AUC,Brier,threshold,precision,recall,F1,recall at precision >= 0.5
+Logistic regression,0.609,0.134,0.297,0.583,0.113,0.463,0.181,0.014
+XGBoost,0.721,0.189,0.224,0.631,0.191,0.299,0.233,0.015
+ANN,0.676,0.162,0.071,0.133,0.164,0.246,0.197,0.018
+"XGBoost, no weather",0.709,0.178,0.239,0.608,0.168,0.374,0.232,0.019
+No-skill baseline,0.5,0.08,0.074,,,,,

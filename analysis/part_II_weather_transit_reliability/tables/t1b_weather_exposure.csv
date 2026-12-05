@@ -1,0 +1,10 @@
+,0
+hours,112488.0
+share_rain_hours,0.119
+share_snow_hours,0.022
+heavy_snow_hours (>=1cm/h),169.0
+freezing_rain_hours (ERA5 code),0.0
+icing_proxy_hours (rain at <=1C),463.0
+extreme_cold_hours (<=-15C),1265.0
+extreme_heat_hours (>=30C),420.0
+high_wind_hours (gust>=60),2002.0

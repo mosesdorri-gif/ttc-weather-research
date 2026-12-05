@@ -1,0 +1,38 @@
+series,n,p,sen_slope,trend
+daily mean_temp,27770,0.5471,0.0001,no trend
+daily max_temp,27812,0.0962,0.0001,no trend
+daily min_temp,27810,0.2335,0.0001,no trend
+daily total_rain,27495,0.0026,0.0,increasing
+daily total_snow,27434,0.2779,0.0,no trend
+daily total_precip,27359,0.003,0.0,increasing
+daily snow_depth_cm,11309,0.465,0.0,no trend
+annual mean_temp,77,0.0019,0.0227,increasing
+annual max_temp,77,0.0038,0.0216,increasing
+annual min_temp,77,0.0153,0.0239,increasing
+annual total_rain,77,0.0054,0.0043,increasing
+annual total_snow,77,0.4648,-0.0008,no trend
+annual total_precip,77,0.0431,0.0034,increasing
+"mean_temp, month 01",77,0.0795,0.0381,no trend
+"mean_temp, month 02",76,0.1074,0.0336,no trend
+"mean_temp, month 03",76,0.0041,0.0315,increasing
+"mean_temp, month 04",77,0.0811,0.0144,no trend
+"mean_temp, month 05",77,0.0061,0.0376,increasing
+"mean_temp, month 06",77,0.0006,0.026,increasing
+"mean_temp, month 07",77,0.0019,0.0305,increasing
+"mean_temp, month 08",77,0.0037,0.0239,increasing
+"mean_temp, month 09",77,0.0125,0.0263,increasing
+"mean_temp, month 10",77,0.7707,0.0027,no trend
+"mean_temp, month 11",77,0.2719,0.0105,no trend
+"mean_temp, month 12",76,0.0012,0.0429,increasing
+"total_rain, month 01",77,0.5599,0.0518,no trend
+"total_rain, month 02",77,0.3941,-0.0636,no trend
+"total_rain, month 03",77,0.5184,-0.1118,no trend
+"total_rain, month 04",77,0.2076,0.1658,no trend
+"total_rain, month 05",77,0.3579,0.1338,no trend
+"total_rain, month 06",77,0.016,0.3562,increasing
+"total_rain, month 07",77,0.3304,0.2268,no trend
+"total_rain, month 08",77,0.7164,0.0663,no trend
+"total_rain, month 09",77,0.1218,0.2316,no trend
+"total_rain, month 10",77,0.2141,0.2239,no trend
+"total_rain, month 11",77,0.6898,0.0601,no trend
+"total_rain, month 12",77,0.9535,-0.0056,no trend

@@ -1,0 +1,553 @@
+{
+ "records_2014_2022": 172769,
+ "records_reported": 172967,
+ "snow_surveys": 143,
+ "snow_surveys_reported": 183,
+ "density_models": [
+  {
+   "split": "out of sample",
+   "model": "RRM (ridge)",
+   "MAE test": 0.055,
+   "RMSE test": 0.066,
+   "MAE CV": 0.062,
+   "RMSE CV": 0.08,
+   "Tian MAE test": 0.067,
+   "Tian RMSE test": 0.086
+  },
+  {
+   "split": "out of sample",
+   "model": "Linear regression",
+   "MAE test": 0.056,
+   "RMSE test": 0.067,
+   "MAE CV": 0.062,
+   "RMSE CV": 0.081,
+   "Tian MAE test": 0.068,
+   "Tian RMSE test": 0.087
+  },
+  {
+   "split": "out of sample",
+   "model": "Lasso regression",
+   "MAE test": 0.055,
+   "RMSE test": 0.066,
+   "MAE CV": 0.062,
+   "RMSE CV": 0.081,
+   "Tian MAE test": 0.07,
+   "Tian RMSE test": 0.088
+  },
+  {
+   "split": "out of sample",
+   "model": "Gradient boosting",
+   "MAE test": 0.042,
+   "RMSE test": 0.057,
+   "MAE CV": 0.069,
+   "RMSE CV": 0.09,
+   "Tian MAE test": 0.082,
+   "Tian RMSE test": 0.096
+  },
+  {
+   "split": "out of time",
+   "model": "RRM (ridge)",
+   "MAE test": 0.067,
+   "RMSE test": 0.082,
+   "MAE CV": 0.058,
+   "RMSE CV": 0.073,
+   "Tian MAE test": 0.058,
+   "Tian RMSE test": 0.075
+  },
+  {
+   "split": "out of time",
+   "model": "Linear regression",
+   "MAE test": 0.067,
+   "RMSE test": 0.084,
+   "MAE CV": 0.057,
+   "RMSE CV": 0.073,
+   "Tian MAE test": 0.058,
+   "Tian RMSE test": 0.076
+  },
+  {
+   "split": "out of time",
+   "model": "Lasso regression",
+   "MAE test": 0.067,
+   "RMSE test": 0.081,
+   "MAE CV": 0.057,
+   "RMSE CV": 0.073,
+   "Tian MAE test": 0.06,
+   "Tian RMSE test": 0.077
+  },
+  {
+   "split": "out of time",
+   "model": "Gradient boosting",
+   "MAE test": 0.077,
+   "RMSE test": 0.092,
+   "MAE CV": 0.054,
+   "RMSE CV": 0.074,
+   "Tian MAE test": 0.08,
+   "Tian RMSE test": 0.096
+  }
+ ],
+ "table2_random_split": [
+  {
+   "system": "SRT",
+   "split": "random 80/20",
+   "model": "Training mean",
+   "RMSE (min)": 25.1,
+   "MAE (min)": 6.44,
+   "RMSE (s)": 1505.86,
+   "MAE (s)": 386.36,
+   "Tian RMSE (s)": NaN,
+   "Tian MAE (s)": NaN
+  },
+  {
+   "system": "SRT",
+   "split": "random 80/20",
+   "model": "Training median",
+   "RMSE (min)": 25.31,
+   "MAE (min)": 6.0,
+   "RMSE (s)": 1518.89,
+   "MAE (s)": 360.0,
+   "Tian RMSE (s)": NaN,
+   "Tian MAE (s)": NaN
+  },
+  {
+   "system": "SRT",
+   "split": "random 80/20",
+   "model": "LSTM",
+   "RMSE (min)": 25.11,
+   "MAE (min)": 6.31,
+   "RMSE (s)": 1506.54,
+   "MAE (s)": 378.83,
+   "Tian RMSE (s)": 409.2,
+   "Tian MAE (s)": 47.6
+  },
+  {
+   "system": "SRT",
+   "split": "random 80/20",
+   "model": "Decision tree",
+   "RMSE (min)": 25.43,
+   "MAE (min)": 6.76,
+   "RMSE (s)": 1525.57,
+   "MAE (s)": 405.52,
+   "Tian RMSE (s)": 442.8,
+   "Tian MAE (s)": 85.6
+  },
+  {
+   "system": "SRT",
+   "split": "random 80/20",
+   "model": "Random forest",
+   "RMSE (min)": 25.06,
+   "MAE (min)": 6.68,
+   "RMSE (s)": 1503.34,
+   "MAE (s)": 401.05,
+   "Tian RMSE (s)": 420.0,
+   "Tian MAE (s)": 75.0
+  },
+  {
+   "system": "SRT",
+   "split": "random 80/20",
+   "model": "SVR",
+   "RMSE (min)": 25.32,
+   "MAE (min)": 5.94,
+   "RMSE (s)": 1519.1,
+   "MAE (s)": 356.19,
+   "Tian RMSE (s)": 421.8,
+   "Tian MAE (s)": 49.1
+  },
+  {
+   "system": "SUB",
+   "split": "random 80/20",
+   "model": "Training mean",
+   "RMSE (min)": 7.65,
+   "MAE (min)": 2.96,
+   "RMSE (s)": 458.71,
+   "MAE (s)": 177.56,
+   "Tian RMSE (s)": NaN,
+   "Tian MAE (s)": NaN
+  },
+  {
+   "system": "SUB",
+   "split": "random 80/20",
+   "model": "Training median",
+   "RMSE (min)": 7.95,
+   "MAE (min)": 2.18,
+   "RMSE (s)": 477.05,
+   "MAE (s)": 131.02,
+   "Tian RMSE (s)": NaN,
+   "Tian MAE (s)": NaN
+  },
+  {
+   "system": "SUB",
+   "split": "random 80/20",
+   "model": "LSTM",
+   "RMSE (min)": 7.65,
+   "MAE (min)": 3.03,
+   "RMSE (s)": 458.81,
+   "MAE (s)": 181.97,
+   "Tian RMSE (s)": 1150.2,
+   "Tian MAE (s)": 151.4
+  },
+  {
+   "system": "SUB",
+   "split": "random 80/20",
+   "model": "Decision tree",
+   "RMSE (min)": 7.64,
+   "MAE (min)": 2.94,
+   "RMSE (s)": 458.53,
+   "MAE (s)": 176.59,
+   "Tian RMSE (s)": 1163.4,
+   "Tian MAE (s)": 151.6
+  },
+  {
+   "system": "SUB",
+   "split": "random 80/20",
+   "model": "Random forest",
+   "RMSE (min)": 7.64,
+   "MAE (min)": 2.93,
+   "RMSE (s)": 458.24,
+   "MAE (s)": 175.84,
+   "Tian RMSE (s)": 1162.8,
+   "Tian MAE (s)": 152.8
+  },
+  {
+   "system": "SUB",
+   "split": "random 80/20",
+   "model": "SVR",
+   "RMSE (min)": 7.73,
+   "MAE (min)": 2.55,
+   "RMSE (s)": 463.69,
+   "MAE (s)": 153.13,
+   "Tian RMSE (s)": 1162.2,
+   "Tian MAE (s)": 153.5
+  }
+ ],
+ "random_vs_chronological": [
+  {
+   "system": "SRT",
+   "split": "random 80/20",
+   "model": "Training mean",
+   "RMSE (min)": 25.1,
+   "MAE (min)": 6.44,
+   "RMSE vs training mean (%)": 0.0
+  },
+  {
+   "system": "SRT",
+   "split": "random 80/20",
+   "model": "Training median",
+   "RMSE (min)": 25.31,
+   "MAE (min)": 6.0,
+   "RMSE vs training mean (%)": 0.837
+  },
+  {
+   "system": "SRT",
+   "split": "random 80/20",
+   "model": "LSTM",
+   "RMSE (min)": 25.11,
+   "MAE (min)": 6.31,
+   "RMSE vs training mean (%)": 0.04
+  },
+  {
+   "system": "SRT",
+   "split": "random 80/20",
+   "model": "Decision tree",
+   "RMSE (min)": 25.43,
+   "MAE (min)": 6.76,
+   "RMSE vs training mean (%)": 1.315
+  },
+  {
+   "system": "SRT",
+   "split": "random 80/20",
+   "model": "Random forest",
+   "RMSE (min)": 25.06,
+   "MAE (min)": 6.68,
+   "RMSE vs training mean (%)": -0.159
+  },
+  {
+   "system": "SRT",
+   "split": "random 80/20",
+   "model": "SVR",
+   "RMSE (min)": 25.32,
+   "MAE (min)": 5.94,
+   "RMSE vs training mean (%)": 0.876
+  },
+  {
+   "system": "SUB",
+   "split": "random 80/20",
+   "model": "Training mean",
+   "RMSE (min)": 7.65,
+   "MAE (min)": 2.96,
+   "RMSE vs training mean (%)": 0.0
+  },
+  {
+   "system": "SUB",
+   "split": "random 80/20",
+   "model": "Training median",
+   "RMSE (min)": 7.95,
+   "MAE (min)": 2.18,
+   "RMSE vs training mean (%)": 3.922
+  },
+  {
+   "system": "SUB",
+   "split": "random 80/20",
+   "model": "LSTM",
+   "RMSE (min)": 7.65,
+   "MAE (min)": 3.03,
+   "RMSE vs training mean (%)": 0.0
+  },
+  {
+   "system": "SUB",
+   "split": "random 80/20",
+   "model": "Decision tree",
+   "RMSE (min)": 7.64,
+   "MAE (min)": 2.94,
+   "RMSE vs training mean (%)": -0.131
+  },
+  {
+   "system": "SUB",
+   "split": "random 80/20",
+   "model": "Random forest",
+   "RMSE (min)": 7.64,
+   "MAE (min)": 2.93,
+   "RMSE vs training mean (%)": -0.131
+  },
+  {
+   "system": "SUB",
+   "split": "random 80/20",
+   "model": "SVR",
+   "RMSE (min)": 7.73,
+   "MAE (min)": 2.55,
+   "RMSE vs training mean (%)": 1.046
+  },
+  {
+   "system": "SRT",
+   "split": "chronological 80/20",
+   "model": "Training mean",
+   "RMSE (min)": 23.899,
+   "MAE (min)": 7.006,
+   "RMSE vs training mean (%)": 0.0
+  },
+  {
+   "system": "SRT",
+   "split": "chronological 80/20",
+   "model": "Training median",
+   "RMSE (min)": 24.036,
+   "MAE (min)": 6.035,
+   "RMSE vs training mean (%)": 0.574
+  },
+  {
+   "system": "SRT",
+   "split": "chronological 80/20",
+   "model": "LSTM",
+   "RMSE (min)": 24.033,
+   "MAE (min)": 6.168,
+   "RMSE vs training mean (%)": 0.559
+  },
+  {
+   "system": "SRT",
+   "split": "chronological 80/20",
+   "model": "Decision tree",
+   "RMSE (min)": 24.104,
+   "MAE (min)": 7.363,
+   "RMSE vs training mean (%)": 0.856
+  },
+  {
+   "system": "SRT",
+   "split": "chronological 80/20",
+   "model": "Random forest",
+   "RMSE (min)": 23.911,
+   "MAE (min)": 7.164,
+   "RMSE vs training mean (%)": 0.047
+  },
+  {
+   "system": "SRT",
+   "split": "chronological 80/20",
+   "model": "SVR",
+   "RMSE (min)": 23.975,
+   "MAE (min)": 6.096,
+   "RMSE vs training mean (%)": 0.314
+  },
+  {
+   "system": "SUB",
+   "split": "chronological 80/20",
+   "model": "Training mean",
+   "RMSE (min)": 9.953,
+   "MAE (min)": 3.527,
+   "RMSE vs training mean (%)": 0.0
+  },
+  {
+   "system": "SUB",
+   "split": "chronological 80/20",
+   "model": "Training median",
+   "RMSE (min)": 10.4,
+   "MAE (min)": 3.342,
+   "RMSE vs training mean (%)": 4.493
+  },
+  {
+   "system": "SUB",
+   "split": "chronological 80/20",
+   "model": "LSTM",
+   "RMSE (min)": 9.948,
+   "MAE (min)": 3.526,
+   "RMSE vs training mean (%)": -0.05
+  },
+  {
+   "system": "SUB",
+   "split": "chronological 80/20",
+   "model": "Decision tree",
+   "RMSE (min)": 9.951,
+   "MAE (min)": 3.513,
+   "RMSE vs training mean (%)": -0.021
+  },
+  {
+   "system": "SUB",
+   "split": "chronological 80/20",
+   "model": "Random forest",
+   "RMSE (min)": 9.948,
+   "MAE (min)": 3.498,
+   "RMSE vs training mean (%)": -0.052
+  },
+  {
+   "system": "SUB",
+   "split": "chronological 80/20",
+   "model": "SVR",
+   "RMSE (min)": 10.116,
+   "MAE (min)": 3.443,
+   "RMSE vs training mean (%)": 1.634
+  }
+ ],
+ "extension_2026": [
+  {
+   "mode": "subway",
+   "model": "Training mean",
+   "train records": 247841,
+   "test records": 24935,
+   "RMSE (min)": 13.222,
+   "MAE (min)": 3.322,
+   "RMSE vs training mean (%)": 0.0
+  },
+  {
+   "mode": "subway",
+   "model": "Training median",
+   "train records": 247841,
+   "test records": 24935,
+   "RMSE (min)": 13.447,
+   "MAE (min)": 2.449,
+   "RMSE vs training mean (%)": 1.698
+  },
+  {
+   "mode": "subway",
+   "model": "XGBoost, calendar only",
+   "train records": 247841,
+   "test records": 24935,
+   "RMSE (min)": 13.428,
+   "MAE (min)": 3.296,
+   "RMSE vs training mean (%)": 1.559
+  },
+  {
+   "mode": "subway",
+   "model": "XGBoost, calendar + hourly weather",
+   "train records": 247841,
+   "test records": 24935,
+   "RMSE (min)": 13.292,
+   "MAE (min)": 3.494,
+   "RMSE vs training mean (%)": 0.524
+  },
+  {
+   "mode": "subway",
+   "model": "LSTM, calendar + hourly weather",
+   "train records": 247841,
+   "test records": 24935,
+   "RMSE (min)": 13.202,
+   "MAE (min)": 3.335,
+   "RMSE vs training mean (%)": -0.152
+  },
+  {
+   "mode": "bus",
+   "model": "Training mean",
+   "train records": 767720,
+   "test records": 49550,
+   "RMSE (min)": 59.563,
+   "MAE (min)": 18.428,
+   "RMSE vs training mean (%)": 0.0
+  },
+  {
+   "mode": "bus",
+   "model": "Training median",
+   "train records": 767720,
+   "test records": 49550,
+   "RMSE (min)": 60.903,
+   "MAE (min)": 16.538,
+   "RMSE vs training mean (%)": 2.249
+  },
+  {
+   "mode": "bus",
+   "model": "XGBoost, calendar only",
+   "train records": 767720,
+   "test records": 49550,
+   "RMSE (min)": 60.272,
+   "MAE (min)": 18.987,
+   "RMSE vs training mean (%)": 1.191
+  },
+  {
+   "mode": "bus",
+   "model": "XGBoost, calendar + hourly weather",
+   "train records": 767720,
+   "test records": 49550,
+   "RMSE (min)": 66.416,
+   "MAE (min)": 21.082,
+   "RMSE vs training mean (%)": 11.505
+  },
+  {
+   "mode": "bus",
+   "model": "LSTM, calendar + hourly weather",
+   "train records": 767720,
+   "test records": 49550,
+   "RMSE (min)": 59.682,
+   "MAE (min)": 19.569,
+   "RMSE vs training mean (%)": 0.2
+  },
+  {
+   "mode": "streetcar",
+   "model": "Training mean",
+   "train records": 161262,
+   "test records": 11427,
+   "RMSE (min)": 39.957,
+   "MAE (min)": 14.692,
+   "RMSE vs training mean (%)": 0.0
+  },
+  {
+   "mode": "streetcar",
+   "model": "Training median",
+   "train records": 161262,
+   "test records": 11427,
+   "RMSE (min)": 40.919,
+   "MAE (min)": 13.587,
+   "RMSE vs training mean (%)": 2.409
+  },
+  {
+   "mode": "streetcar",
+   "model": "XGBoost, calendar only",
+   "train records": 161262,
+   "test records": 11427,
+   "RMSE (min)": 40.468,
+   "MAE (min)": 15.594,
+   "RMSE vs training mean (%)": 1.28
+  },
+  {
+   "mode": "streetcar",
+   "model": "XGBoost, calendar + hourly weather",
+   "train records": 161262,
+   "test records": 11427,
+   "RMSE (min)": 40.205,
+   "MAE (min)": 15.842,
+   "RMSE vs training mean (%)": 0.621
+  },
+  {
+   "mode": "streetcar",
+   "model": "LSTM, calendar + hourly weather",
+   "train records": 161262,
+   "test records": 11427,
+   "RMSE (min)": 39.943,
+   "MAE (min)": 15.003,
+   "RMSE vs training mean (%)": -0.035
+  }
+ ]
+}

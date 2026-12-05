@@ -1,0 +1,9 @@
+part,model,ROC-AUC,low,high,ROC-AUC subway,ROC-AUC bus,ROC-AUC streetcar
+A: hours,Logistic regression,0.609,0.589,0.628,0.569,0.596,0.623
+A: hours,XGBoost,0.721,0.707,0.735,0.633,0.742,0.745
+A: hours,ANN,0.676,0.661,0.694,0.601,0.699,0.675
+A: hours,"XGBoost, no weather",0.709,0.695,0.723,0.625,0.722,0.728
+B: days,Logistic regression,0.727,0.68,0.774,0.662,0.728,0.756
+B: days,XGBoost,0.766,0.724,0.811,0.719,0.775,0.783
+B: days,ANN,0.755,0.706,0.799,0.728,0.757,0.762
+B: days,"XGBoost, no weather",0.747,0.69,0.792,0.716,0.731,0.765

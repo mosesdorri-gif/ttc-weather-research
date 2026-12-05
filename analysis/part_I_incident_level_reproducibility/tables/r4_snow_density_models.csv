@@ -1,0 +1,9 @@
+split,model,MAE test,RMSE test,MAE CV,RMSE CV,Tian MAE test,Tian RMSE test
+out of sample,RRM (ridge),0.055,0.066,0.062,0.08,0.067,0.086
+out of sample,Linear regression,0.056,0.067,0.062,0.081,0.068,0.087
+out of sample,Lasso regression,0.055,0.066,0.062,0.081,0.07,0.088
+out of sample,Gradient boosting,0.042,0.057,0.069,0.09,0.082,0.096
+out of time,RRM (ridge),0.067,0.082,0.058,0.073,0.058,0.075
+out of time,Linear regression,0.067,0.084,0.057,0.073,0.058,0.076
+out of time,Lasso regression,0.067,0.081,0.057,0.073,0.06,0.077
+out of time,Gradient boosting,0.077,0.092,0.054,0.074,0.08,0.096
