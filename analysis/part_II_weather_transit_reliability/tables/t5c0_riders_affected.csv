@@ -1,0 +1,4 @@
+mode,lines with delays,lines with published boardings,share of delays on published lines,riders affected per delay-minute
+subway,3,3,1.0,4689.104
+bus,295,8,0.178,54.944
+streetcar,54,6,0.82,199.705

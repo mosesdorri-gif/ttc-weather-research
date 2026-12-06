@@ -9,10 +9,10 @@ Working paper title: *Get in the Streetcar, Shinji: How Snow and Extreme Cold Di
 ## Key findings (2014 to October 2026)
 - **Snow hits surface transit, not the subway.** Hours with heavy snowfall have 43% more bus delays and 49% more streetcar delays than comparable hours (negative binomial, incidence rate ratios 1.43 and 1.49); the subway shows no significant change (1.07). After 10 cm or more of snow in a day, bus and streetcar delays rise by about 70%.
 - **Extreme cold hits everything.** At -15 °C or colder, delays rise 47% on the subway, 48% on buses and 75% on streetcars; on the subway this is mostly vehicle equipment failures (IRR 2.12).
-- **Why snow hurts buses and streetcars:** collisions and road blockages more than double in heavy snow (IRR 2.58 for buses, 2.49 for streetcars). Within the same day, areas with more snow see more surface delays (+7% per cm).
+- **Why snow hurts buses and streetcars:** delays coded as collisions and road blockages more than double in heavy snow (IRR 2.58 for buses, 2.49 for streetcars), and police-reported collisions across the city rise 76%. Controlling for those collisions explains part, not all, of the snow effect on buses (1.43 falls to 1.36). Within the same day, areas with more snow see more surface delays (+7% per cm).
 - **Not a seasonal artefact.** A placebo test using the next day's snowfall shows no effect (IRR 1.00).
 - **Weather improves forecasts where it matters.** On the untouched 2026 test period, adding weather to XGBoost cuts Poisson deviance by 0.047 overall and by 0.21 in weather-event hours; the per-line model improves route forecasts most on snowy days.
-- **Cost to riders:** about 178,000 passenger-hours of weather-related delay a year, rising from about 500 passenger-hours on an ordinary day to about 6,000 on days with 10 cm or more of snow.
+- **Cost to riders:** about 236,000 passenger-hours of weather-related delay a year (using TTC's published ridership), rising from about 670 passenger-hours on an ordinary day to about 7,800 on days with 10 cm or more of snow.
 
 Part I also reassesses an earlier study of TTC subway delays (Tian et al., 2024): with a chronological split, no model beats the training mean at predicting the length of a single delay, which is why this project models delay counts per hour instead.
 
