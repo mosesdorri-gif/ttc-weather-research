@@ -1,11 +1,46 @@
-# ttc-weather-research
+# TTC delays and weather
 
 [![tests](https://github.com/mosesdorri-gif/ttc-weather-research/actions/workflows/tests.yml/badge.svg)](https://github.com/mosesdorri-gif/ttc-weather-research/actions/workflows/tests.yml) [![live smoke test](https://github.com/mosesdorri-gif/ttc-weather-research/actions/workflows/smoke.yml/badge.svg)](https://github.com/mosesdorri-gif/ttc-weather-research/actions/workflows/smoke.yml) [![refresh data](https://github.com/mosesdorri-gif/ttc-weather-research/actions/workflows/data.yml/badge.svg)](https://github.com/mosesdorri-gif/ttc-weather-research/actions/workflows/data.yml)
 
-TTC subway, bus and streetcar delay logs (City of Toronto Open Data) merged with hourly Toronto weather (Open-Meteo), as a Python package and a REST API.
+**How snow, extreme cold and rain disrupt Toronto transit.** This project merges every logged TTC subway, bus and streetcar delay since 2014 (1.26 million incidents) with hourly weather, measures how much each kind of weather adds to delays, and serves the result as a live prediction API.
 
-## Research analysis
-The paper's analysis notebooks are in [`analysis/`](analysis/README.md): Part I (incident-level delay prediction and climate trends, a reproducibility assessment), Part II (weather and transit reliability), an appendix on classifying high-delay hours and days, and the [predictive performance benchmarks](analysis/predictive_performance_benchmarks.md).
+Working paper title: *Get in the Streetcar, Shinji: How Snow and Extreme Cold Disrupt the TTC*
+
+## Key findings (2014 to October 2026)
+- **Snow hits surface transit, not the subway.** Hours with heavy snowfall have 43% more bus delays and 49% more streetcar delays than comparable hours (negative binomial, incidence rate ratios 1.43 and 1.49); the subway shows no significant change (1.07). After 10 cm or more of snow in a day, bus and streetcar delays rise by about 70%.
+- **Extreme cold hits everything.** At -15 °C or colder, delays rise 47% on the subway, 48% on buses and 75% on streetcars; on the subway this is mostly vehicle equipment failures (IRR 2.12).
+- **Why snow hurts buses and streetcars:** collisions and road blockages more than double in heavy snow (IRR 2.58 for buses, 2.49 for streetcars). Within the same day, areas with more snow see more surface delays (+7% per cm).
+- **Not a seasonal artefact.** A placebo test using the next day's snowfall shows no effect (IRR 1.00).
+- **Weather improves forecasts where it matters.** On the untouched 2026 test period, adding weather to XGBoost cuts Poisson deviance by 0.047 overall and by 0.21 in weather-event hours; the per-line model improves route forecasts most on snowy days.
+- **Cost to riders:** about 178,000 passenger-hours of weather-related delay a year, rising from about 500 passenger-hours on an ordinary day to about 6,000 on days with 10 cm or more of snow.
+
+Part I also reassesses an earlier study of TTC subway delays (Tian et al., 2024): with a chronological split, no model beats the training mean at predicting the length of a single delay, which is why this project models delay counts per hour instead.
+
+## What's in the repository
+| folder | contents |
+|---|---|
+| [`analysis/`](analysis/README.md) | the paper's notebooks, one per part, saved with outputs: Part I (reproducibility assessment), Part II (weather and transit reliability), appendix (classifying high-delay hours and days), and [predictive performance benchmarks](analysis/predictive_performance_benchmarks.md) |
+| [`src/ttc_weather/`](src/ttc_weather) | the data package: download, clean and merge TTC delays with weather (`core`), road conditions (`roads`), features and models behind the API (`features`, `lines`, `predict`), the REST API (`api`) |
+| [`scripts/`](scripts) | build the published data, train the serving models, fetch forecasts, game schedules and road data |
+| [`docs/API_GUIDE.md`](docs/API_GUIDE.md) | guide for app developers using the prediction API |
+| [`notebooks/`](notebooks) | Colab quick-start and full pipeline |
+| [`.github/workflows/`](.github/workflows) | daily data rebuild and model retraining, hourly forecasts, weekly sources, tests, live smoke test |
+
+## Data sources
+- **TTC delay logs:** subway, bus and streetcar, 2014 onward (Toronto Open Data).
+- **Weather:** hourly ERA5 reanalysis and forecasts from Open-Meteo, downtown Toronto, plus five points across the city.
+- **Road conditions:** police-reported collisions since 2014 (Toronto Police Service) and 311 snow and ice requests (Toronto Open Data).
+- **Ridership:** TTC annual boardings by mode and weekday boardings by line and route (TTC Operating Statistics), used for the passenger-hours estimate.
+- **Context for the API:** Leafs, Raptors and Blue Jays home games, and live TTC service alerts.
+
+## Live prediction API
+**https://ttc-weather-api.onrender.com** ([interactive docs](https://ttc-weather-api.onrender.com/docs)), v0.4.0, retrained every morning.
+
+```bash
+curl "https://ttc-weather-api.onrender.com/predict?mode=streetcar&route=504"       # this hour
+curl "https://ttc-weather-api.onrender.com/predict/next24?mode=subway&route=1"     # next 24 hours
+```
+Each prediction gives expected delays and delay minutes for the mode, how much the weather adds compared with a typical hour, a risk level, 80% prediction ranges, and route figures from a per-line model (subway Lines 1, 2 and 4, the 10 busiest streetcar routes and the 25 busiest bus routes) with the chance of at least one delay and live service alerts. See [docs/API_GUIDE.md](docs/API_GUIDE.md).
 
 ## Use it in Colab or any notebook
 [Open the quick-start in Colab](https://colab.research.google.com/github/mosesdorri-gif/ttc-weather-research/blob/main/notebooks/quickstart_colab.ipynb)
@@ -37,10 +72,7 @@ daily = pd.read_parquet(f"{base}/daily_panel.parquet")
 ## Road conditions (police collisions, 311 snow and ice requests)
 `ttc_weather.roads` and three release files, refreshed weekly: `collisions.parquet` (every police-reported collision since 2014: hour, location, injury/pedestrian flags; published yearly, so recent months lag), `snow311.parquet` (311 requests about road plowing, road salting, sidewalks and bus stops since 2014, with ward and postal area) and `road_hourly.parquet` (both counted per hour, joinable to the hourly panel on `hour`).
 
-## Delay prediction API (for apps)
-`GET /predict?mode=streetcar&route=504` returns the expected delay incidents and minutes for that hour, a `risk_level` versus typical weather, 80% prediction ranges, and per-route figures from a per-line model (subway lines, busiest streetcar and bus routes) with live TTC service alerts. Weather comes from the Open-Meteo forecast unless you supply it. Full guide for app developers: [docs/API_GUIDE.md](docs/API_GUIDE.md).
-
-## REST API
+## Data API
 Live at **https://ttc-weather-api.onrender.com** (interactive docs at [/docs](https://ttc-weather-api.onrender.com/docs)). It runs on Render's free plan, so the first request after it has been idle takes about a minute.
 
 ```python
@@ -72,7 +104,7 @@ The API keeps the daily and weather tables in memory and reads hourly/incident d
 Query parameters: `start`, `end` (YYYY-MM-DD), `mode` (subway, bus, streetcar; comma-separated), `format` (json or csv). Interactive docs at `/docs`.
 
 ## Data licences
-- TTC delay data: City of Toronto, [Open Government Licence - Toronto](https://open.toronto.ca/open-data-license/).
+- TTC delay data, 311 requests and police collisions: City of Toronto and Toronto Police Service, [Open Government Licence - Toronto](https://open.toronto.ca/open-data-license/).
 - Weather: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), ERA5 reanalysis from Copernicus/ECMWF. Open-Meteo's free API is for non-commercial use.
 - Code: MIT.
 
@@ -84,4 +116,4 @@ Query parameters: `start`, `end` (YYYY-MM-DD), `mode` (subway, bus, streetcar; c
 - Causes: `cause` is the raw category or code description. `cause_group` harmonises everything into equipment / operations / infrastructure / security / other (TTC code prefix E/T/P/S/M, or the old text category). `cause_comparable` is True for subway (codes throughout) and for bus/streetcar from 2021; earlier bus/streetcar years used 7-9 broad categories, so treat cause shares before 2021 with care. `cause_weather` marks incidents the TTC coded as weather (WEA codes, ice/snow, force majeure) and is summed into `n_weather_cause` in the panels.
 - `covid_period` (2020-03-17 to 2021-12-31) flags the pandemic service cuts; incident counts roughly halve. Use it as a dummy or drop those years.
 - Logging practice changes over time (e.g. 94k bus incidents in 2014 vs 56k in 2023), so compare within years (year fixed effects) rather than levels across years.
-- Weather is one point for the whole city.
+- Weather for the panels is one downtown point; a five-point citywide version is in `weather_points.parquet`.
