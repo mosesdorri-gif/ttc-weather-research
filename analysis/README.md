@@ -1,6 +1,6 @@
 # Weather and TTC Service Reliability: Analysis Notebooks
 
-Sample: TTC delay records, January 2014 to October 2026 (1.26 million incidents), merged with hourly Open-Meteo (ERA5) weather. Test period throughout: January to October 2026, untouched during model development.
+Sample: TTC delay records, January 2014 to October 2026 (1.26 million incidents), merged with hourly Open-Meteo historical weather (ERA5 and ERA5-Land reanalysis, with the ECMWF IFS analysis from 2017). Test period throughout: January to October 2026, untouched during model development.
 
 ## Contents
 

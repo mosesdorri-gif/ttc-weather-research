@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Get in the Streetcar, Shinji: How Snow and Extreme Cold Disrupt the TTC (code and data)"
+type: software
+authors:
+  - family-names: Dorri
+    given-names: Moses
+version: 0.4.0
+date-released: 2026-12-06
+license: MIT
+repository-code: "https://github.com/mosesdorri-gif/ttc-weather-research"
+url: "https://ttc-weather-api.onrender.com"
+abstract: >-
+  Merges every logged TTC subway, bus and streetcar delay since 2014 with hourly
+  weather, estimates how snow, cold and rain affect delays, and serves a live
+  delay-prediction API.
+keywords:
+  - public transit
+  - weather
+  - Toronto
+  - TTC
+  - delay prediction
+references:
+  - type: article
+    title: "Quantifying weather-induced unreliable public transportation service in cold regions under future climate model scenarios"
+    authors:
+      - family-names: Tian
+        given-names: Xuelin
+      - family-names: Lu
+        given-names: Chen
+      - family-names: Song
+        given-names: Ziyang
+      - family-names: An
+        given-names: Chunjiang
+      - family-names: Wan
+        given-names: Shuyan
+      - family-names: Peng
+        given-names: He
+      - family-names: Feng
+        given-names: Qi
+      - family-names: Chen
+        given-names: Zhikun
+    journal: "Sustainable Cities and Society"
+    volume: 113
+    start: 105660
+    year: 2024
+    doi: 10.1016/j.scs.2024.105660

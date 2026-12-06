@@ -14,7 +14,7 @@ Sources
 - TTC delay data: City of Toronto Open Data (CKAN), datasets ttc-subway-delay-data,
   ttc-bus-delay-data, ttc-streetcar-delay-data. Yearly Excel files to 2024, and the
   "since 2025" CSV after that.
-- Weather: Open-Meteo Historical Weather API (ERA5-based), hourly, one point for the city.
+- Weather: Open-Meteo Historical Weather API (default best-match: ERA5 and ERA5-Land, with ECMWF IFS from 2017), hourly, one point for the city.
 
 Downloads are cached in CACHE_DIR (default ./ttc_weather_cache) so repeat calls are fast.
 Call tw.refresh() or pass refresh=True to pull fresh copies (the TTC files update monthly).

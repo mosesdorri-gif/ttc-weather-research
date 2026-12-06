@@ -1,6 +1,6 @@
 # Predictive Performance Benchmarks
 
-Reported values of Tian et al. (2024), *Sustainable Cities and Society* 113, 105660, are shown alongside ours where a matched design exists.
+Reported values of Tian et al. (2024) are shown alongside ours where a matched design exists.
 
 All numbers come from the executed notebooks. Lower is better for every error metric. Tian et al. values are copied from their Table 2 (labelled seconds) and Table S4.
 
@@ -111,3 +111,8 @@ Daily totals (sum of hourly forecasts), mean absolute error in delays per day:
 | delay_min_total | historical mean (mode x weekend x hour, 2023-25) | 43.188 | 108.716 | nan |
 
 Note on the served API (as of 2026-12-05): the live `/predict` endpoint uses these settings for n_incidents and n_delays, retrained daily. For delay_min_total it keeps the data pipeline's own grid-searched Tweedie model, which had lower Poisson deviance in 2026 (61.7 vs 67.1) and smaller errors in snowy hours, and is lighter to serve. Served holdout metrics: GET /model or docs/API_GUIDE.md in the ttc-weather repository.
+
+## References
+- Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. In *Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining* (pp. 785-794). https://doi.org/10.1145/2939672.2939785
+- Hochreiter, S., & Schmidhuber, J. (1997). Long short-term memory. *Neural Computation, 9*(8), 1735-1780. https://doi.org/10.1162/neco.1997.9.8.1735
+- Tian, X., Lu, C., Song, Z., An, C., Wan, S., Peng, H., Feng, Q., & Chen, Z. (2024). Quantifying weather-induced unreliable public transportation service in cold regions under future climate model scenarios. *Sustainable Cities and Society, 113*, 105660. https://doi.org/10.1016/j.scs.2024.105660

@@ -14,7 +14,7 @@ Working paper title: *Get in the Streetcar, Shinji: How Snow and Extreme Cold Di
 - **Weather improves forecasts where it matters.** On the untouched 2026 test period, adding weather to XGBoost cuts Poisson deviance by 0.047 overall and by 0.21 in weather-event hours; the per-line model improves route forecasts most on snowy days.
 - **Cost to riders:** about 236,000 passenger-hours of weather-related delay a year (using TTC's published ridership), rising from about 670 passenger-hours on an ordinary day to about 7,800 on days with 10 cm or more of snow.
 
-Part I also reassesses an earlier study of TTC subway delays (Tian et al., 2024): with a chronological split, no model beats the training mean at predicting the length of a single delay, which is why this project models delay counts per hour instead.
+Part I also reassesses an earlier study of TTC subway delays (Tian et al., 2024; see [References](#references)): with a chronological split, no model beats the training mean at predicting the length of a single delay, which is why this project models delay counts per hour instead.
 
 ## What's in the repository
 | folder | contents |
@@ -28,10 +28,12 @@ Part I also reassesses an earlier study of TTC subway delays (Tian et al., 2024)
 
 ## Data sources
 - **TTC delay logs:** subway, bus and streetcar, 2014 onward (Toronto Open Data).
-- **Weather:** hourly ERA5 reanalysis and forecasts from Open-Meteo, downtown Toronto, plus five points across the city.
+- **Weather:** hourly historical weather and forecasts from Open-Meteo, downtown Toronto, plus five points across the city. The historical series is Open-Meteo's default best-match blend: ERA5 and ERA5-Land reanalysis, with the 9 km ECMWF IFS analysis from 2017.
+- **Maps:** TTC routes and schedules (GTFS) and the Toronto Centreline road network (Toronto Open Data).
 - **Road conditions:** police-reported collisions since 2014 (Toronto Police Service) and 311 snow and ice requests (Toronto Open Data).
 - **Ridership:** TTC annual boardings by mode and weekday boardings by line and route (TTC Operating Statistics), used for the passenger-hours estimate.
-- **Context for the API:** Leafs, Raptors and Blue Jays home games, and live TTC service alerts.
+- **Context for the API:** Leafs, Raptors and Blue Jays home games (public NHL, NBA/ESPN and MLB schedule endpoints, which carry no open licence; used for research only), and live TTC service alerts.
+- **Part I only:** Environment and Climate Change Canada daily and hourly station data, and the CanSWE snow survey dataset (version 8).
 
 ## Live prediction API
 **https://ttc-weather-api.onrender.com** ([interactive docs](https://ttc-weather-api.onrender.com/docs)), v0.4.0, retrained every morning.
@@ -103,14 +105,29 @@ The API keeps the daily and weather tables in memory and reads hourly/incident d
 
 Query parameters: `start`, `end` (YYYY-MM-DD), `mode` (subway, bus, streetcar; comma-separated), `format` (json or csv). Interactive docs at `/docs`.
 
-## Data licences
-- TTC delay data, 311 requests and police collisions: City of Toronto and Toronto Police Service, [Open Government Licence - Toronto](https://open.toronto.ca/open-data-license/).
-- Weather: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), ERA5 reanalysis from Copernicus/ECMWF. Open-Meteo's free API is for non-commercial use.
+## Data licences and attribution
+- Contains information licensed under the [Open Government Licence - Toronto](https://open.toronto.ca/open-data-license/) (TTC delay data, TTC routes and schedules, Toronto Centreline, 311 service requests, and Toronto Police Service traffic collisions, all from Toronto Open Data).
+- Weather data by [Open-Meteo.com](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Open-Meteo's free API is for non-commercial use. Contains modified Copernicus Climate Change Service information 2026 (ERA5, ERA5-Land) and ECMWF IFS data; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.
+- Part I: Data Source: Environment and Climate Change Canada. CanSWE contains information licensed under the [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada).
+- Ridership figures: Toronto Transit Commission published statistics (see References).
 - Code: MIT.
+
+## How to cite
+Use the "Cite this repository" button on GitHub (from [`CITATION.cff`](CITATION.cff)).
+
+## References
+- Hersbach, H., Bell, B., Berrisford, P., Hirahara, S., Horányi, A., Muñoz-Sabater, J., et al. (2020). The ERA5 global reanalysis. *Quarterly Journal of the Royal Meteorological Society, 146*(730), 1999-2049. https://doi.org/10.1002/qj.3803
+- Muñoz-Sabater, J., Dutra, E., Agustí-Panareda, A., Albergel, C., Arduini, G., Balsamo, G., et al. (2021). ERA5-Land: A state-of-the-art global reanalysis dataset for land applications. *Earth System Science Data, 13*(9), 4349-4383. https://doi.org/10.5194/essd-13-4349-2021
+- Tian, X., Lu, C., Song, Z., An, C., Wan, S., Peng, H., Feng, Q., & Chen, Z. (2024). Quantifying weather-induced unreliable public transportation service in cold regions under future climate model scenarios. *Sustainable Cities and Society, 113*, 105660. https://doi.org/10.1016/j.scs.2024.105660
+- Toronto Transit Commission. (2025). *Operating statistics 2025*; *Subway ridership by line, November 2025*; *Surface route ridership, fall 2024*. https://www.ttc.ca/transparency-and-accountability/Operating-Statistics/Operating-Statistics---2025
+- Vionnet, V., Mortimer, C., Brady, M., Arnal, L., & Brown, R. (2026). *Canadian historical Snow Water Equivalent dataset (CanSWE, 1928-2025)* (Version 8) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.19075529
+- Zippenfenig, P. (2023). *Open-Meteo.com weather API* [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.7970649
+
+Each notebook in [`analysis/`](analysis/README.md) ends with its full reference list.
 
 ## Sources and cleaning choices
 - TTC delay data: CKAN datasets `ttc-subway-delay-data`, `ttc-bus-delay-data`, `ttc-streetcar-delay-data` (yearly Excel to 2024, "since 2025" CSV after). Coverage starts 2014-01-01 for all three modes. Before 2022 the bus and streetcar files have one sheet per month and older header names; the loader handles both.
-- Weather: Open-Meteo Historical Weather API (ERA5 reanalysis), downtown Toronto grid cell, pulled in UTC and converted to Toronto local time (repeated DST hour averaged, missing one filled).
+- Weather: Open-Meteo Historical Weather API (default best-match: ERA5 and ERA5-Land, with ECMWF IFS from 2017), downtown Toronto grid point, pulled in UTC and converted to Toronto local time (repeated DST hour averaged, missing one filled).
 - Delays over 600 minutes (mostly 999 placeholders) are flagged `delay_outlier`, kept in incidents, excluded from panel totals and counted in `n_outliers_excluded`.
 - Exact duplicate rows are dropped. Subway lines are normalized to LINE 1 to 4, MULTI or OTHER.
 - Causes: `cause` is the raw category or code description. `cause_group` harmonises everything into equipment / operations / infrastructure / security / other (TTC code prefix E/T/P/S/M, or the old text category). `cause_comparable` is True for subway (codes throughout) and for bus/streetcar from 2021; earlier bus/streetcar years used 7-9 broad categories, so treat cause shares before 2021 with care. `cause_weather` marks incidents the TTC coded as weather (WEA codes, ice/snow, force majeure) and is summed into `n_weather_cause` in the panels.

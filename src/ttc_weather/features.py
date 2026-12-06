@@ -60,7 +60,7 @@ def build(df: pd.DataFrame) -> pd.DataFrame:
             out[c] = pd.to_numeric(df.get("precip_mm", 0.0), errors="coerce")
         else:
             out[c] = np.nan  # XGBoost handles missing values
-    # ERA5 never reports freezing rain, so icing is proxied by rain at or near freezing
+    # the reanalysis weather codes never report freezing rain, so icing is proxied by rain at or near freezing
     out["icing"] = ((out["rain_mm"].fillna(0) > 0) & (out["temp_c"] <= 1)).astype(int)
     mode = df["mode"].astype(str).str.lower()
     for m in MODES:

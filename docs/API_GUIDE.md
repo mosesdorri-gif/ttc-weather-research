@@ -97,7 +97,7 @@ Errors: `404` unknown route, `422` bad input or a time with no weather available
 
 ## How it works
 
-Three XGBoost models trained on every mode × hour (TTC delay logs from Toronto Open Data, hourly ERA5 weather from Open-Meteo):
+Three XGBoost models trained on every mode × hour (TTC delay logs from Toronto Open Data, hourly Open-Meteo historical weather: ERA5 and ERA5-Land reanalysis, with the ECMWF IFS analysis from 2017):
 
 - logged incidents per hour (Poisson, trained from 2014), incidents that actually delayed service (Poisson, from 2018), and delay minutes (Tweedie, from 2022).
 - Features (21): year, hour, weekday, month, weekend, Ontario holiday, temperature, feels-like, humidity, precipitation, rain, snowfall, snow depth, wind, gusts, 24-hour snowfall and precipitation, an icing flag (rain at ≤ 1 °C) and the mode.
